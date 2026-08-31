@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop 1 — Why nobody remembers your business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#2E2BB8;
+  --accent-soft:#EDECFB;
+  --ink:#14161A;
+  --ink-soft:#4A4F57;
+  --rule:#E2E1DC;
+  --paper:#FFFFFF;
+  --shell:#F4F3EF;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Newsreader",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--shell);color:var(--ink);
+  font-family:var(--body);font-size:17px;line-height:1.65;
+}
+.wrap{max-width:760px;margin:0 auto;background:var(--paper);
+  border-left:1px solid var(--rule);border-right:1px solid var(--rule);min-height:100vh}
+@media(max-width:800px){.wrap{border:0}}
+
+/* ---------- header ---------- */
+.band{background:var(--accent);color:#fff;padding:34px 40px 30px}
+.band .meta{display:flex;align-items:baseline;gap:14px;font-family:var(--display);
+  font-weight:600;font-size:13px;letter-spacing:.02em;opacity:.85}
+.band .num{font-family:var(--display);font-weight:800;font-size:64px;line-height:.85;
+  letter-spacing:-.04em;margin:14px 0 10px}
+.band h1{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.08;
+  letter-spacing:-.03em;margin:0 0 10px;max-width:22ch}
+.band p{margin:0;font-size:17.5px;line-height:1.55;opacity:.92;max-width:52ch}
+.week{display:flex;gap:6px;margin-top:24px}
+.week span{flex:1;height:5px;background:rgba(255,255,255,.28);border-radius:99px}
+.week span.on{background:#fff}
+.weeknames{display:flex;gap:6px;margin-top:7px;font-family:var(--display);
+  font-size:10.5px;font-weight:600;opacity:.75}
+.weeknames span{flex:1}
+.weeknames span.on{opacity:1}
+
+/* ---------- structure ---------- */
+main{padding:0 40px 10px}
+@media(max-width:560px){.band{padding:26px 22px}main{padding:0 22px 10px}.band h1{font-size:27px}.band .num{font-size:48px}}
+section{padding:38px 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+h2{font-family:var(--display);font-weight:800;font-size:25px;line-height:1.15;
+  letter-spacing:-.02em;margin:0 0 6px}
+.lede{color:var(--ink-soft);margin:0 0 22px;max-width:62ch}
+p{max-width:66ch}
+b,strong{font-weight:500;color:var(--ink);box-shadow:inset 0 -.5em 0 var(--accent-soft)}
+.tiny{font-family:var(--display);font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+
+/* ---------- test 1: cover the logo ---------- */
+.ads{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:6px 0 16px}
+@media(max-width:560px){.ads{grid-template-columns:1fr}}
+.ad{border:1px solid var(--rule);background:#fff;overflow:hidden}
+.ad svg{display:block;width:100%;height:auto}
+.ad .cap{padding:10px 12px;border-top:1px solid var(--rule);font-family:var(--display);
+  font-size:12.5px;font-weight:600;color:var(--ink-soft);display:flex;justify-content:space-between;gap:8px}
+.verdict{font-family:var(--display);font-weight:800}
+.verdict.good{color:var(--accent)}
+.verdict.bad{color:#9A9A93}
+.logo-mark{transition:opacity .35s ease}
+.hidden .logo-mark{opacity:0}
+button{font-family:var(--display);font-weight:600;font-size:14px;cursor:pointer;
+  border:1px solid var(--ink);background:var(--ink);color:#fff;padding:11px 18px;border-radius:2px}
+button:hover{background:var(--accent);border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.ghost{background:#fff;color:var(--ink)}
+button.ghost:hover{background:var(--accent-soft);color:var(--ink);border-color:var(--ink)}
+.note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:14px 16px;margin:18px 0 0}
+.note p{margin:0;font-size:16.5px}
+
+/* ---------- layers ---------- */
+.layers{display:grid;gap:8px;margin:8px 0 0}
+.layer{border:1px solid var(--rule);background:#fff;padding:0;text-align:left;
+  border-radius:0;color:var(--ink);font-family:var(--body);font-size:17px;font-weight:400;display:block;width:100%}
+.layer:hover{background:#fff;border-color:var(--ink)}
+.layer-top{display:flex;align-items:center;gap:14px;padding:15px 16px}
+.layer-dot{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--accent-soft);
+  display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:15px;color:var(--accent)}
+.layer.on .layer-dot{background:var(--accent);color:#fff}
+.layer-name{font-family:var(--display);font-weight:600;font-size:16.5px}
+.layer-sub{color:var(--ink-soft);font-size:14.5px;margin-left:auto;text-align:right}
+@media(max-width:560px){.layer-sub{display:none}}
+.layer-body{display:block;max-height:0;overflow:hidden;transition:max-height .3s ease}
+.layer.on .layer-body{max-height:420px}
+.layer-inner{display:block;padding:0 16px 16px 64px;color:var(--ink-soft);font-size:16px}
+.layer-inner .ex{display:block;color:var(--ink);border-top:1px solid var(--rule);margin-top:10px;padding-top:10px;font-style:italic}
+@media(max-width:560px){.layer-inner{padding-left:16px}}
+
+/* ---------- positioning builder ---------- */
+.builder{border:1px solid var(--ink);background:#fff}
+.builder-rows{padding:18px 18px 6px}
+.row{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.row label{font-family:var(--display);font-weight:600;font-size:13px;color:var(--ink-soft);
+  width:130px;flex:0 0 130px}
+select{font-family:var(--body);font-size:16px;padding:9px 11px;border:1px solid var(--rule);
+  background:#fff;color:var(--ink);flex:1;min-width:180px;border-radius:2px}
+select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.statement{border-top:1px solid var(--ink);padding:20px 18px;background:var(--accent-soft)}
+.statement p{font-size:19px;line-height:1.5;margin:0;max-width:none}
+.statement .fill{font-weight:500;box-shadow:inset 0 -.55em 0 rgba(255,255,255,.85)}
+.meter{display:flex;align-items:center;gap:12px;padding:14px 18px;border-top:1px solid var(--rule);
+  background:#fff;font-family:var(--display);font-size:13px;font-weight:600}
+.bar{flex:1;height:8px;background:var(--rule);position:relative;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s ease}
+#sharpText{color:var(--ink-soft);flex:0 0 auto}
+
+/* ---------- swap list ---------- */
+.swaps{display:grid;gap:0;border:1px solid var(--rule);margin-top:6px}
+.swap{border-bottom:1px solid var(--rule);padding:0}
+.swap:last-child{border-bottom:0}
+.swap button{all:unset;box-sizing:border-box;display:flex;width:100%;gap:14px;padding:14px 16px;cursor:pointer;align-items:flex-start}
+.swap button:hover{background:#FAFAF8}
+.swap button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.swap .side{font-family:var(--display);font-size:11px;font-weight:800;color:#9A9A93;
+  flex:0 0 58px;padding-top:3px}
+.swap .line{flex:1;font-size:16.5px}
+.swap.flipped .side{color:var(--accent)}
+.swap .hintline{font-size:14px;color:var(--ink-soft);margin-top:4px;display:none}
+.swap.flipped .hintline{display:block}
+
+/* ---------- check ---------- */
+.q{border:1px solid var(--rule);padding:18px;margin-bottom:12px}
+.q h3{font-family:var(--display);font-size:17px;font-weight:600;margin:0 0 12px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--rule);background:#fff;
+  padding:11px 13px;margin-bottom:8px;font-family:var(--body);font-size:16px;color:var(--ink);cursor:pointer;border-radius:2px}
+.opt:hover{border-color:var(--ink);background:#fff}
+.opt.right{border-color:var(--accent);background:var(--accent-soft);font-weight:500}
+.opt.wrong{border-color:#C8CAD0;background:#F6F6F4;color:#8A8E95}
+.opt:disabled{cursor:default}
+.fb{font-size:15.5px;color:var(--ink-soft);margin:6px 0 0;display:none}
+.fb.show{display:block}
+
+/* ---------- next ---------- */
+.next{background:var(--ink);color:#fff;padding:28px 40px 30px}
+.next .tiny{color:rgba(255,255,255,.6)}
+.next h3{font-family:var(--display);font-weight:800;font-size:22px;margin:8px 0 8px;letter-spacing:-.02em}
+.next p{margin:0;color:rgba(255,255,255,.82);max-width:58ch}
+footer{padding:20px 40px 34px;color:var(--ink-soft);font-family:var(--display);font-size:12.5px}
+@media(max-width:560px){.next,footer{padding-left:22px;padding-right:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="band">
+    <div class="meta"><span>The AI-Powered Brand Studio</span></div>
+    <div class="num">01</div>
+    <h1>People don't forget you. They never noticed you.</h1>
+    <p>Five short drops this week, one each morning, leading into Sunday's session. Today: what a brand
+       actually is, and the two-minute test that tells you whether you have one.</p>
+    <div class="week"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+    <div class="weeknames"><span class="on">Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+  </header>
+
+  <main>
+
+  <section>
+    <h2>Cover the logo. Are you still there?</h2>
+    <p class="lede">Two ads for the same product, from two different businesses. Both look fine.
+       Now take the logos away.</p>
+
+    <div class="ads" id="adRow">
+      <div class="ad" id="adA">
+        <svg viewBox="0 0 300 220" role="img" aria-label="A generic advertisement in blue and grey">
+          <rect width="300" height="220" fill="#F2F3F5"/>
+          <rect x="0" y="0" width="300" height="8" fill="#5B7A9A"/>
+          <circle cx="150" cy="78" r="34" fill="#DDE1E6"/>
+          <path d="M136 78h28M150 64v28" stroke="#B9C0C8" stroke-width="5" stroke-linecap="round"/>
+          <rect x="52" y="128" width="196" height="11" rx="2" fill="#C9CED4"/>
+          <rect x="76" y="147" width="148" height="8" rx="2" fill="#DDE1E6"/>
+          <rect x="98" y="169" width="104" height="26" rx="3" fill="#5B7A9A"/>
+          <rect x="122" y="179" width="56" height="6" rx="2" fill="#fff" opacity=".8"/>
+          <g class="logo-mark">
+            <rect x="14" y="18" width="62" height="18" rx="2" fill="#5B7A9A"/>
+            <rect x="20" y="24" width="50" height="6" rx="2" fill="#fff" opacity=".85"/>
+          </g>
+        </svg>
+        <div class="cap"><span>Business A</span><span class="verdict" id="vA">Logo on</span></div>
+      </div>
+
+      <div class="ad" id="adB">
+        <svg viewBox="0 0 300 220" role="img" aria-label="A distinctive advertisement in indigo with a bold shape">
+          <rect width="300" height="220" fill="#2E2BB8"/>
+          <path d="M0 158 Q75 118 150 152 T300 138 L300 220 L0 220Z" fill="#FFD400"/>
+          <circle cx="228" cy="52" r="26" fill="#FFD400"/>
+          <rect x="26" y="40" width="120" height="14" rx="1" fill="#fff"/>
+          <rect x="26" y="62" width="88" height="14" rx="1" fill="#fff"/>
+          <rect x="26" y="84" width="104" height="14" rx="1" fill="#fff" opacity=".55"/>
+          <rect x="26" y="176" width="96" height="26" rx="0" fill="#14161A"/>
+          <rect x="40" y="186" width="68" height="6" rx="2" fill="#fff"/>
+          <g class="logo-mark">
+            <circle cx="262" cy="190" r="17" fill="#fff"/>
+            <path d="M255 190h14M262 183v14" stroke="#2E2BB8" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div class="cap"><span>Business B</span><span class="verdict" id="vB">Logo on</span></div>
+      </div>
+    </div>
+
+    <button id="hideBtn" type="button">Hide both logos</button>
+
+    <div class="note" id="testNote" hidden>
+      <p>Business A disappeared. Business B did not — because its colour, its shape and its shouting
+        yellow were doing the identifying, not the logo. <b>That is the difference between having a
+        logo and having a brand.</b> A brand is what still recognises you when the logo is gone.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>A brand has four layers. Most people build one.</h2>
+    <p class="lede">Tap each layer. Almost every founder starts at layer two and stops there.</p>
+    <div class="layers" id="layers"></div>
+  </section>
+
+  <section>
+    <h2>Build a positioning line</h2>
+    <p class="lede">Layer one, in one sentence. Change the four choices and watch the line get sharper
+       or vaguer. Sharp is uncomfortable — that is how you know it is working.</p>
+
+    <div class="builder">
+      <div class="builder-rows">
+        <div class="row"><label for="s1">You help</label><select id="s1"></select></div>
+        <div class="row"><label for="s2">who want to</label><select id="s2"></select></div>
+        <div class="row"><label for="s3">by</label><select id="s3"></select></div>
+        <div class="row"><label for="s4">unlike others,</label><select id="s4"></select></div>
+      </div>
+      <div class="statement"><p id="stmt"></p></div>
+      <div class="meter">
+        <span>Sharpness</span>
+        <span class="bar"><i id="bar"></i></span>
+        <span id="sharpText">—</span>
+      </div>
+    </div>
+
+    <div class="note">
+      <p>A positioning line that could belong to any business in your industry is not positioning.
+         If a competitor could put their name on your sentence and it would still be true,
+         <b>you have written a description, not a position.</b></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Vague, then specific</h2>
+    <p class="lede">Five lines founders actually write. Tap one to see the version people remember.</p>
+    <div class="swaps" id="swaps"></div>
+  </section>
+
+  <section>
+    <h2>Quick check</h2>
+    <p class="lede">Two questions. No score, no signup — just to make it stick.</p>
+    <div id="check"></div>
+  </section>
+
+  </main>
+
+  <div class="next">
+    <div class="tiny">Tomorrow, Drop 2</div>
+    <h3>Your brand kit, and why one palette change fixes everything at once</h3>
+    <p>You will pick colours and type on a live mock business, and watch a card, a post, a slide and
+       an invoice all re-skin in front of you. Bring nothing.</p>
+  </div>
+
+  <footer>Drop 1 of 5 for The AI-Powered Brand Studio. Nothing on this page is saved or sent anywhere.</footer>
+</div>
+
+<script>
+"use strict";
+
+/* ---------- 1. cover the logo ---------- */
+(function(){
+  var btn = document.getElementById("hideBtn"),
+      a = document.getElementById("adA"), b = document.getElementById("adB"),
+      vA = document.getElementById("vA"), vB = document.getElementById("vB"),
+      note = document.getElementById("testNote"), off = false;
+
+  btn.addEventListener("click", function(){
+    off = !off;
+    a.classList.toggle("hidden", off);
+    b.classList.toggle("hidden", off);
+    vA.textContent = off ? "Could be anyone" : "Logo on";
+    vB.textContent = off ? "Still recognisable" : "Logo on";
+    vA.className = "verdict " + (off ? "bad" : "");
+    vB.className = "verdict " + (off ? "good" : "");
+    btn.textContent = off ? "Put the logos back" : "Hide both logos";
+    if (off) note.hidden = false;
+  });
+})();
+
+/* ---------- 2. four layers ---------- */
+(function(){
+  var LAYERS = [
+    { n:"1", name:"What you stand for",  sub:"positioning",
+      text:"The single thing you are for, and who you are for. It is a decision, not a design job — and it decides everything below it.",
+      ex:"Not \"we do marketing\". Rather: \"we run paid ads for Indian D2C brands doing 10 to 50 lakh a month\"." },
+    { n:"2", name:"How you look", sub:"identity",
+      text:"Colour, type, shapes, photography, layout. This is the layer everyone starts with, and the only one most businesses ever finish.",
+      ex:"Two colours used the same way every single time will out-perform a beautiful logo used inconsistently." },
+    { n:"3", name:"How you sound", sub:"voice",
+      text:"Word choice, sentence length, what you never say. Voice is what makes a caption feel like you before anyone sees the name on it.",
+      ex:"\"Kindly revert\" and \"just reply whenever\" are two different companies, even with the same logo." },
+    { n:"4", name:"What people repeat", sub:"reputation",
+      text:"The sentence a customer uses to describe you when you are not in the room. You do not write this layer — you earn it. But layers 1 to 3 decide what words they reach for.",
+      ex:"\"They reply fast and they never oversell.\" That sentence is worth more than any campaign." }
+  ];
+  var host = document.getElementById("layers");
+  LAYERS.forEach(function(L, i){
+    var el = document.createElement("button");
+    el.type = "button"; el.className = "layer"; el.setAttribute("aria-expanded","false");
+    el.innerHTML =
+      '<span class="layer-top"><span class="layer-dot">'+L.n+'</span>' +
+      '<span class="layer-name">'+L.name+'</span>' +
+      '<span class="layer-sub">'+L.sub+'</span></span>' +
+      '<span class="layer-body"><span class="layer-inner">'+L.text+
+      '<span class="ex">'+L.ex+'</span></span></span>';
+    el.addEventListener("click", function(){
+      var open = el.classList.contains("on");
+      host.querySelectorAll(".layer").forEach(function(x){
+        x.classList.remove("on"); x.setAttribute("aria-expanded","false");
+      });
+      if(!open){ el.classList.add("on"); el.setAttribute("aria-expanded","true"); }
+    });
+    host.appendChild(el);
+    if(i===0) el.click();
+  });
+})();
+
+/* ---------- 3. positioning builder ---------- */
+(function(){
+  // score: 0 = generic, 1 = mid, 2 = specific
+  var OPTS = {
+    s1:[["businesses","Businesses",0],["small businesses","Small businesses",0],
+        ["dentists in Pune","Dentists in Pune",2],["D2C skincare founders doing 10-50L a month","D2C skincare founders doing 10\u201350L a month",2],
+        ["first-time exporters","First-time exporters",1]],
+    s2:[["grow","Grow",0],["succeed online","Succeed online",0],
+        ["fill empty Tuesday slots","Fill empty Tuesday slots",2],
+        ["stop losing leads on WhatsApp","Stop losing leads on WhatsApp",2],
+        ["get more customers","Get more customers",0]],
+    s3:[["providing quality solutions","Providing quality solutions",0],
+        ["using the latest technology","Using the latest technology",0],
+        ["answering every enquiry in under 10 minutes","Answering every enquiry in under 10 minutes",2],
+        ["running the ads and the follow-up ourselves","Running the ads and the follow-up ourselves",1],
+        ["a fixed monthly price with no retainer","A fixed monthly price with no retainer",2]],
+    s4:[["we care about our clients","We care about our clients",0],
+        ["we are passionate and dedicated","We are passionate and dedicated",0],
+        ["we do not take clients we cannot show results for","We don't take clients we can't show results for",2],
+        ["we publish our numbers every month","We publish our numbers every month",2],
+        ["we offer end-to-end services","We offer end-to-end services",0]]
+  };
+
+  var ids = ["s1","s2","s3","s4"];
+  ids.forEach(function(id){
+    var sel = document.getElementById(id);
+    OPTS[id].forEach(function(o, i){
+      var op = document.createElement("option");
+      op.value = i; op.textContent = o[1]; sel.appendChild(op);
+    });
+    sel.addEventListener("change", render);
+  });
+
+  function render(){
+    var picks = ids.map(function(id){ return OPTS[id][+document.getElementById(id).value]; });
+    document.getElementById("stmt").innerHTML =
+      'We help <span class="fill">' + picks[0][0] + '</span> who want to <span class="fill">' +
+      picks[1][0] + '</span>, by <span class="fill">' + picks[2][0] +
+      '</span>. Unlike everyone else, <span class="fill">' + picks[3][0] + '</span>.';
+
+    var score = picks.reduce(function(t,p){ return t + p[2]; }, 0); // 0..8
+    var pct = Math.round(score / 8 * 100);
+    document.getElementById("bar").style.width = pct + "%";
+    var t = document.getElementById("sharpText");
+    if (score <= 2){ t.textContent = "Anyone could say this"; }
+    else if (score <= 5){ t.textContent = "Getting warmer"; }
+    else { t.textContent = "Now it is yours"; }
+  }
+  render();
+})();
+
+/* ---------- 4. vague to specific ---------- */
+(function(){
+  var PAIRS = [
+    ["We provide innovative solutions for your business needs.",
+     "We rebuild your invoicing so you get paid in 7 days instead of 45.",
+     "The first sentence tells a reader nothing they can picture. The second one they can repeat to a colleague."],
+    ["Quality service, always.",
+     "If we miss a deadline, that month is free.",
+     "A promise you could be held to beats an adjective nobody can check."],
+    ["We are a team of passionate professionals.",
+     "Four people. Every project is run by one of the founders.",
+     "Numbers and specifics survive in memory. Adjectives evaporate."],
+    ["Contact us to learn more.",
+     "Send us last month's ad report. We'll tell you what we'd cut, free.",
+     "A next step that costs the reader nothing and gives them something."],
+    ["Your trusted partner in digital transformation.",
+     "We move small manufacturers off WhatsApp orders and onto one shared sheet.",
+     "Say the actual work. The abstract version sounds identical to your competitors."]
+  ];
+  var host = document.getElementById("swaps");
+  PAIRS.forEach(function(P){
+    var row = document.createElement("div");
+    row.className = "swap";
+    row.innerHTML =
+      '<button type="button"><span class="side">BEFORE</span>' +
+      '<span class="line"><span class="txt"></span><span class="hintline"></span></span></button>';
+    var txt = row.querySelector(".txt"), side = row.querySelector(".side"),
+        hint = row.querySelector(".hintline");
+    txt.textContent = P[0];
+    row.querySelector("button").addEventListener("click", function(){
+      var f = row.classList.toggle("flipped");
+      txt.textContent = f ? P[1] : P[0];
+      side.textContent = f ? "AFTER" : "BEFORE";
+      hint.textContent = f ? P[2] : "";
+    });
+    host.appendChild(row);
+  });
+})();
+
+/* ---------- 5. quick check ---------- */
+(function(){
+  var QS = [
+    { q:"A customer describes your business to a friend without naming it, and the friend knows exactly who they mean. Which layer is doing that work?",
+      opts:["The logo","Positioning, look and voice working together","The website","The price"],
+      right:1,
+      fb:"Recognition comes from the whole stack, not the mark. The logo confirms it — the other layers create it." },
+    { q:"Which of these is a position rather than a description?",
+      opts:["We are a full-service digital agency.","We help startups grow with technology.",
+            "We only take on clients who already spend a lakh a month on ads.","We deliver excellence in every project."],
+      right:2,
+      fb:"It excludes people. A position that turns nobody away is not a position \u2014 it is a brochure." }
+  ];
+  var host = document.getElementById("check");
+  QS.forEach(function(Q){
+    var box = document.createElement("div");
+    box.className = "q";
+    var h = document.createElement("h3"); h.textContent = Q.q; box.appendChild(h);
+    var fb = document.createElement("p"); fb.className = "fb"; fb.textContent = Q.fb;
+    var btns = [];
+    Q.opts.forEach(function(text, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.textContent = text;
+      b.addEventListener("click", function(){
+        btns.forEach(function(x, j){
+          x.disabled = true;
+          x.classList.add(j === Q.right ? "right" : "wrong");
+        });
+        fb.classList.add("show");
+      });
+      btns.push(b); box.appendChild(b);
+    });
+    box.appendChild(fb);
+    host.appendChild(box);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop 3 — How your business sounds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#0E7C6B;
+  --accent-soft:#E4F3F0;
+  --ink:#14161A;
+  --ink-soft:#4A4F57;
+  --rule:#E2E1DC;
+  --paper:#FFFFFF;
+  --shell:#F4F3EF;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Newsreader",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--shell);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;background:var(--paper);border-left:1px solid var(--rule);
+  border-right:1px solid var(--rule);min-height:100vh}
+@media(max-width:800px){.wrap{border:0}}
+
+.band{background:var(--accent);color:#fff;padding:34px 40px 30px}
+.band .meta{font-family:var(--display);font-weight:600;font-size:13px;opacity:.85}
+.band .num{font-family:var(--display);font-weight:800;font-size:64px;line-height:.85;letter-spacing:-.04em;margin:14px 0 10px}
+.band h1{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.08;letter-spacing:-.03em;margin:0 0 10px;max-width:22ch}
+.band p{margin:0;font-size:17.5px;line-height:1.55;opacity:.92;max-width:52ch}
+.week{display:flex;gap:6px;margin-top:24px}
+.week span{flex:1;height:5px;background:rgba(255,255,255,.28);border-radius:99px}
+.week span.on{background:#fff}
+.weeknames{display:flex;gap:6px;margin-top:7px;font-family:var(--display);font-size:10.5px;font-weight:600;opacity:.75}
+.weeknames span{flex:1}
+.weeknames span.on{opacity:1}
+
+main{padding:0 40px 10px}
+@media(max-width:560px){.band{padding:26px 22px}main{padding:0 22px 10px}.band h1{font-size:27px}.band .num{font-size:48px}}
+section{padding:38px 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+h2{font-family:var(--display);font-weight:800;font-size:25px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
+.lede{color:var(--ink-soft);margin:0 0 22px;max-width:62ch}
+p{max-width:66ch}
+b,strong{font-weight:500;color:var(--ink);box-shadow:inset 0 -.5em 0 var(--accent-soft)}
+.tiny{font-family:var(--display);font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+.note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:14px 16px;margin:18px 0 0}
+.note p{margin:0;font-size:16.5px}
+button{font-family:var(--display);font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--ink);
+  background:var(--ink);color:#fff;padding:11px 18px;border-radius:2px}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* ---------- voice mixer ---------- */
+.mixer{border:1px solid var(--ink)}
+.sliders{padding:18px 18px 4px}
+.slider{margin-bottom:18px}
+.slider .ends{display:flex;justify-content:space-between;font-family:var(--display);
+  font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px}
+.seg{display:flex;gap:0;border:1px solid var(--rule)}
+.seg button{all:unset;box-sizing:border-box;flex:1;text-align:center;cursor:pointer;padding:11px 4px;font-family:var(--display);
+  font-size:14px;font-weight:600;border-right:1px solid var(--rule);color:var(--ink-soft)}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--accent-soft)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.seg button.on{background:var(--ink);color:#fff}
+.msg{border-top:1px solid var(--ink);background:#FAFAF8;padding:22px 20px}
+.msg .from{font-family:var(--display);font-size:12px;font-weight:600;color:var(--ink-soft);margin:0 0 10px}
+.msg .text{font-size:18.5px;line-height:1.55;margin:0;max-width:56ch}
+.msg .read{margin:14px 0 0;font-size:15px;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:12px}
+.msg .read b{box-shadow:none;color:var(--accent);font-weight:600}
+
+/* ---------- spot the voice ---------- */
+.game{border:1px solid var(--rule)}
+.gline{padding:18px;border-bottom:1px solid var(--rule);background:#fff}
+.gline:last-child{border-bottom:0}
+.gquote{font-size:18px;font-style:italic;margin:0 0 12px;max-width:58ch}
+.gopts{display:flex;flex-wrap:wrap;gap:8px}
+.gopts button{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--rule);padding:8px 12px;font-family:var(--display);
+  font-size:13.5px;font-weight:600;border-radius:2px}
+.gopts button:hover{border-color:var(--ink)}
+.gopts button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gopts button.right{background:var(--accent);border-color:var(--accent);color:#fff}
+.gopts button.wrong{background:#F6F6F4;color:#9A9A93;border-color:#E2E1DC}
+.gfb{margin:12px 0 0;font-size:15.5px;color:var(--ink-soft);display:none}
+.gfb.show{display:block}
+.score{font-family:var(--display);font-weight:800;font-size:14px;padding:14px 18px;background:var(--accent-soft);
+  border-top:1px solid var(--rule)}
+
+/* ---------- attribute picker ---------- */
+.attrs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.attr{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--rule);padding:9px 13px;font-family:var(--display);
+  font-size:14px;font-weight:600;border-radius:2px}
+.attr:hover{border-color:var(--ink)}
+.attr:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.attr.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.attr.off{opacity:.4}
+.counter{font-family:var(--display);font-size:12.5px;font-weight:600;color:var(--ink-soft);margin:0 0 10px}
+.card{border:1px solid var(--ink)}
+.card h4{font-family:var(--display);font-weight:800;font-size:18px;margin:0;padding:14px 18px;
+  border-bottom:1px solid var(--rule);letter-spacing:-.01em}
+.rules{padding:4px 18px 14px}
+.rule{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.rule:last-child{border-bottom:0}
+.rule .k{font-family:var(--display);font-size:11px;font-weight:800;flex:0 0 44px;padding-top:4px}
+.rule .k.do{color:var(--accent)}
+.rule .k.dont{color:#B0342F}
+.rule .v{flex:1}
+.empty{padding:22px 18px;color:var(--ink-soft);font-size:16px}
+
+/* ---------- voice file ---------- */
+.file{border:1px solid var(--ink);background:#14161A;color:#E8E9EA;font-family:var(--mono);
+  font-size:13px;line-height:1.7;padding:18px;white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+.filebar{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+#copied{font-family:var(--display);font-size:13px;font-weight:600;color:var(--accent);display:none}
+#copied.show{display:inline}
+
+/* ---------- check ---------- */
+.q{border:1px solid var(--rule);padding:18px;margin-bottom:12px}
+.q h3{font-family:var(--display);font-size:17px;font-weight:600;margin:0 0 12px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--rule);background:#fff;padding:11px 13px;
+  margin-bottom:8px;font-family:var(--body);font-size:16px;color:var(--ink);cursor:pointer;border-radius:2px}
+.opt:hover{border-color:var(--ink)}
+.opt.right{border-color:var(--accent);background:var(--accent-soft);font-weight:500}
+.opt.wrong{border-color:#C8CAD0;background:#F6F6F4;color:#8A8E95}
+.opt:disabled{cursor:default}
+.fb{font-size:15.5px;color:var(--ink-soft);margin:6px 0 0;display:none}
+.fb.show{display:block}
+
+.next{background:var(--ink);color:#fff;padding:28px 40px 30px}
+.next .tiny{color:rgba(255,255,255,.6)}
+.next h3{font-family:var(--display);font-weight:800;font-size:22px;margin:8px 0 8px;letter-spacing:-.02em}
+.next p{margin:0;color:rgba(255,255,255,.82);max-width:58ch}
+footer{padding:20px 40px 34px;color:var(--ink-soft);font-family:var(--display);font-size:12.5px}
+@media(max-width:560px){.next,footer{padding-left:22px;padding-right:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="band">
+    <div class="meta">The AI-Powered Brand Studio</div>
+    <div class="num">03</div>
+    <h1>Same message. Four different companies.</h1>
+    <p>Voice is the part of a brand that survives a screenshot with the logo cropped out.
+       Today you will hear one awkward message in nine voices, then write down the rules for yours.</p>
+    <div class="week"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div>
+    <div class="weeknames"><span>Mon</span><span>Tue</span><span class="on">Wed</span><span>Thu</span><span>Fri</span></div>
+  </header>
+
+  <main>
+
+  <section>
+    <h2>The mixer</h2>
+    <p class="lede">Ferngully has to tell customers that Sunday delivery is no longer free.
+       Hard message. Move the two dials and read the same news nine different ways.</p>
+
+    <div class="mixer">
+      <div class="sliders">
+        <div class="slider">
+          <div class="ends"><span>How formal</span></div>
+          <div class="seg" id="axis1" role="group" aria-label="Formal to casual">
+            <button type="button" data-i="0" class="on">Formal</button>
+            <button type="button" data-i="1">In between</button>
+            <button type="button" data-i="2">Casual</button>
+          </div>
+        </div>
+        <div class="slider">
+          <div class="ends"><span>How light</span></div>
+          <div class="seg" id="axis2" role="group" aria-label="Serious to playful">
+            <button type="button" data-i="0" class="on">Serious</button>
+            <button type="button" data-i="1">In between</button>
+            <button type="button" data-i="2">Playful</button>
+          </div>
+        </div>
+      </div>
+      <div class="msg">
+        <p class="from" id="vname"></p>
+        <p class="text" id="vtext"></p>
+        <p class="read" id="vread"></p>
+      </div>
+    </div>
+
+    <div class="note">
+      <p>Every version is honest, and every version delivers the same fact. <b>The voice does not change
+        what is true — it changes who the sender appears to be.</b> Pick the one you would be happy to
+        send twice a year, not the one that sounds most impressive today.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Spot the voice</h2>
+    <p class="lede">Five real-world lines, logos removed. Guess who wrote each one. This is the test
+       your own captions have to pass.</p>
+    <div class="game" id="game"></div>
+  </section>
+
+  <section>
+    <h2>Pick your three</h2>
+    <p class="lede">Three attributes, no more. Three is enough to make decisions with, and few enough
+       to remember on a bad day. Each one comes with a rule you can actually check.</p>
+    <p class="counter" id="counter"></p>
+    <div class="attrs" id="attrs"></div>
+    <div class="card">
+      <h4 id="cardTitle">Your voice card</h4>
+      <div id="rules" class="empty">Choose three attributes above and the rules appear here.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The voice file</h2>
+    <p class="lede">This is the small document that makes everything else consistent — including
+       anything you ask AI to write. It updates with the three attributes you picked.</p>
+    <div class="file" id="voicefile"></div>
+    <div class="filebar">
+      <button type="button" id="copyBtn">Copy the file</button>
+      <span id="copied">Copied to your clipboard</span>
+    </div>
+    <div class="note">
+      <p>On Sunday we build the full version of this from your real business, and use it live. <b>A voice
+        file is the highest-leverage page in a brand kit</b> — it is the difference between AI that sounds
+        like a press release and AI that sounds like you.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Quick check</h2>
+    <p class="lede">Two questions, instant answer.</p>
+    <div id="check"></div>
+  </section>
+
+  </main>
+
+  <div class="next">
+    <div class="tiny">Tomorrow, Drop 4</div>
+    <h3>The founder profile: what people read before they reply to you</h3>
+    <p>A LinkedIn teardown you can click through, a headline you can assemble, and a month of posts
+       laid out on one calendar.</p>
+  </div>
+
+  <footer>Drop 3 of 5 for The AI-Powered Brand Studio. Nothing on this page is saved or sent anywhere.</footer>
+</div>
+
+<script>
+"use strict";
+
+/* ---------- 1. voice mixer: [formal..casual][serious..playful] ---------- */
+var GRID = [
+  [ { n:"Formal · Serious",
+      t:"Please note that with effect from 1 October, Sunday delivery will be charged at \u20b999. Weekday delivery remains free. We appreciate your understanding.",
+      r:"Reads as a bank. Safe, distant, and slightly cold \u2014 nobody is offended, nobody is charmed." },
+    { n:"Formal · Balanced",
+      t:"A small change from 1 October: Sunday delivery will cost \u20b999. Weekdays stay free. Sundays take two extra people, and this keeps the service running.",
+      r:"Formal but human. The reason is included, which is what stops a price rise feeling like a demand." },
+    { n:"Formal · Playful",
+      t:"From 1 October, Sundays cost \u20b999. Weekdays are still free. Sunday deliveries require waking two people who would rather be asleep \u2014 this is their compensation.",
+      r:"Restraint plus one joke. Works when the news is small; risky when the news is serious." } ],
+
+  [ { n:"In between · Serious",
+      t:"From 1 October, Sunday delivery is \u20b999. Weekday delivery stays free. We held the price for two years; running Sundays properly now costs more than we can absorb.",
+      r:"The version most small businesses should default to. Direct, reasoned, no theatre." },
+    { n:"In between · Balanced",
+      t:"Small change: Sunday delivery becomes \u20b999 from 1 October. Weekdays are still free. Sundays cost us more to run, and we would rather charge for them than quietly get slower.",
+      r:"Honest trade-off stated out loud. Customers forgive a price far more easily than a surprise." },
+    { n:"In between · Playful",
+      t:"Sundays are going to cost you \u20b999 from 1 October. Weekdays stay free. Turns out plants do not deliver themselves on weekends, no matter how firmly we ask.",
+      r:"Light, but the fact still arrives in the first sentence. That order matters." } ],
+
+  [ { n:"Casual · Serious",
+      t:"Heads up \u2014 from 1 October, Sunday delivery is \u20b999. Weekdays are still free. We put this off as long as we could, and we would rather charge than cut corners.",
+      r:"Casual words, serious posture. Good for a founder-led business where the customer knows your name." },
+    { n:"Casual · Balanced",
+      t:"Quick one: Sundays now cost \u20b999 from 1 October. Weekdays stay free. Sunday runs need two extra hands, so this is us paying them properly.",
+      r:"Sounds like a person typing. Short sentences do most of the work here, not slang." },
+    { n:"Casual · Playful",
+      t:"Bad news, tiny version: Sunday delivery is \u20b999 from 1 October. Weekdays, still free. Blame the two humans who give up their Sunday morning so your monstera arrives before lunch.",
+      r:"Fun, and fine \u2014 until the day you have to announce something genuinely bad. A voice this bright is hard to switch off." } ]
+];
+
+(function(){
+  var a1 = 0, a2 = 0;
+  function paint(){
+    var v = GRID[a1][a2];
+    document.getElementById("vname").textContent = v.n;
+    document.getElementById("vtext").textContent = v.t;
+    document.getElementById("vread").innerHTML = "<b>What it signals:</b> " + v.r;
+  }
+  function wire(id, set){
+    var host = document.getElementById(id);
+    host.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click", function(){
+        host.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});
+        b.classList.add("on"); set(+b.dataset.i); paint();
+      });
+    });
+  }
+  wire("axis1", function(v){ a1 = v; });
+  wire("axis2", function(v){ a2 = v; });
+  paint();
+})();
+
+/* ---------- 2. spot the voice ---------- */
+(function(){
+  var LINES = [
+    { q:"Your order is on its way. If it turns up sad, tell us and we'll fix it.",
+      opts:["A bank","A plant shop","A law firm","An airline"], right:1,
+      fb:"\u201cSad\u201d is the giveaway \u2014 a word only a small, warm business would risk. It also quietly promises a replacement without saying \u201crefund policy\u201d." },
+    { q:"We were unable to process your request at this time. Please try again later.",
+      opts:["A founder","A software company's error message","A friend","A newsletter"], right:1,
+      fb:"No voice at all. It says what failed but not what to do next, which is the most common voice failure in products." },
+    { q:"Six years. Four people. Still no sales team. Here is what we learned instead.",
+      opts:["An agency ad","A founder's post","A press release","A job listing"], right:1,
+      fb:"Numbers plus a missing thing. Founders earn attention by admitting what they do not have." },
+    { q:"Kindly do the needful and revert at the earliest.",
+      opts:["A startup","A traditional office email","A cafe","A designer"], right:1,
+      fb:"Inherited language nobody chose. Most business voices are accidents \u2014 phrases copied from the last place you worked." },
+    { q:"We got this wrong. Here is what happened, and what we are doing about it by Friday.",
+      opts:["A good apology","A legal notice","A marketing campaign","An auto-reply"], right:0,
+      fb:"Three moves: admit, explain, date. Voice is most visible when something has gone wrong." }
+  ];
+  var host = document.getElementById("game"), done = 0, correct = 0;
+  var scoreEl = document.createElement("div");
+  scoreEl.className = "score"; scoreEl.textContent = "0 of 5 answered";
+
+  LINES.forEach(function(L){
+    var row = document.createElement("div"); row.className = "gline";
+    var q = document.createElement("p"); q.className = "gquote"; q.textContent = "\u201c" + L.q + "\u201d";
+    var opts = document.createElement("div"); opts.className = "gopts";
+    var fb = document.createElement("p"); fb.className = "gfb"; fb.textContent = L.fb;
+    var btns = [];
+    L.opts.forEach(function(t, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = t;
+      b.addEventListener("click", function(){
+        if (btns[0].disabled) return;
+        if (i === L.right) correct++;
+        btns.forEach(function(x, j){ x.disabled = true; x.classList.add(j === L.right ? "right" : "wrong"); });
+        fb.classList.add("show");
+        done++;
+        scoreEl.textContent = done < 5
+          ? done + " of 5 answered"
+          : "All five done \u2014 " + correct + " right. The lines you got wrong are the voices you are least tuned to.";
+      });
+      btns.push(b); opts.appendChild(b);
+    });
+    row.appendChild(q); row.appendChild(opts); row.appendChild(fb);
+    host.appendChild(row);
+  });
+  host.appendChild(scoreEl);
+})();
+
+/* ---------- 3. attributes + voice file ---------- */
+(function(){
+  var ATTRS = [
+    { n:"Direct",     do:"Put the point in the first sentence. Always.", dont:"Never open with \u201cWe hope this email finds you well\u201d." },
+    { n:"Warm",       do:"Write to one person, not an audience. Use \u201cyou\u201d.", dont:"Never use \u201cvalued customer\u201d or \u201cdear user\u201d." },
+    { n:"Plain",      do:"Use the word a customer would use out loud.", dont:"Never use \u201cleverage\u201d, \u201csolutions\u201d, \u201cutilise\u201d or \u201crobust\u201d." },
+    { n:"Confident",  do:"Make a recommendation, do not list options and hide.", dont:"Never say \u201cwe think maybe possibly\u201d in one sentence." },
+    { n:"Honest",     do:"Name the trade-off before the customer finds it.", dont:"Never bury the price, the wait or the limit at the bottom." },
+    { n:"Playful",    do:"One joke per message. It goes after the facts.", dont:"Never joke in an apology, a refund or an outage note." },
+    { n:"Calm",       do:"Short sentences. One idea each. Full stops.", dont:"Never use more than one exclamation mark in a piece." },
+    { n:"Expert",     do:"Show the reasoning, not just the verdict.", dont:"Never explain your job using words only your job uses." },
+    { n:"Practical",  do:"End with the next step and who does it.", dont:"Never finish on \u201clet us know your thoughts\u201d." },
+    { n:"Generous",   do:"Give away the useful part before asking for anything.", dont:"Never gate something that takes you 30 seconds to answer." },
+    { n:"Precise",    do:"Use real numbers and real dates.", dont:"Never say \u201csoon\u201d, \u201cshortly\u201d or \u201cindustry-leading\u201d." },
+    { n:"Unhurried",  do:"Let a good sentence breathe. White space is tone.", dont:"Never stack three calls to action in one paragraph." }
+  ];
+  var chosen = [];
+  var host = document.getElementById("attrs"),
+      counter = document.getElementById("counter"),
+      rules = document.getElementById("rules"),
+      title = document.getElementById("cardTitle"),
+      file = document.getElementById("voicefile");
+
+  ATTRS.forEach(function(A){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "attr"; b.textContent = A.n;
+    b.addEventListener("click", function(){
+      var i = chosen.indexOf(A);
+      if (i > -1) chosen.splice(i, 1);
+      else if (chosen.length < 3) chosen.push(A);
+      else return;
+      paint();
+    });
+    A.el = b; host.appendChild(b);
+  });
+
+  function paint(){
+    counter.textContent = chosen.length + " of 3 chosen" +
+      (chosen.length === 3 ? " \u2014 tap one to swap it out" : "");
+    ATTRS.forEach(function(A){
+      var on = chosen.indexOf(A) > -1;
+      A.el.classList.toggle("on", on);
+      A.el.classList.toggle("off", !on && chosen.length === 3);
+    });
+
+    if (!chosen.length){
+      title.textContent = "Your voice card";
+      rules.className = "empty";
+      rules.textContent = "Choose three attributes above and the rules appear here.";
+    } else {
+      title.textContent = chosen.map(function(A){return A.n}).join(", ");
+      rules.className = "rules";
+      rules.innerHTML = chosen.map(function(A){
+        return '<div class="rule"><span class="k do">DO</span><span class="v">'+A.do+'</span></div>' +
+               '<div class="rule"><span class="k dont">NEVER</span><span class="v">'+A.dont+'</span></div>';
+      }).join("");
+    }
+    paintFile();
+  }
+
+  function paintFile(){
+    var names = chosen.length ? chosen.map(function(A){return A.n.toLowerCase()}).join(", ")
+                              : "[pick three above]";
+    var dos = chosen.length ? chosen.map(function(A){return "- " + A.do}).join("\n")
+                            : "- [your rules appear here]";
+    var donts = chosen.length ? chosen.map(function(A){return "- " + A.dont}).join("\n")
+                              : "- [your nevers appear here]";
+    file.textContent =
+"VOICE FILE \u2014 [your business]\n" +
+"Paste this at the top of any writing task, human or AI.\n\n" +
+"WHO IS TALKING\n" +
+"A small team that [what you do], writing to [who you serve].\n\n" +
+"WE SOUND\n" +
+names + "\n\n" +
+"ALWAYS\n" + dos + "\n\n" +
+"NEVER\n" + donts + "\n\n" +
+"SENTENCE LENGTH\n" +
+"Short. If a sentence needs a comma to survive, split it.\n\n" +
+"IF IN DOUBT\n" +
+"Say the true thing in the fewest words, then stop.";
+  }
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var text = file.textContent, done = function(){
+      var c = document.getElementById("copied");
+      c.classList.add("show");
+      setTimeout(function(){ c.classList.remove("show"); }, 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  paint();
+})();
+
+/* ---------- 4. check ---------- */
+(function(){
+  var QS = [
+    { q:"Which of these is a usable voice rule?",
+      opts:["Be authentic","Sound professional but approachable",
+            "Never say \u201csoon\u201d \u2014 give a date","Have a strong brand personality"],
+      right:2,
+      fb:"A rule has to be checkable by someone else. \u201cAuthentic\u201d cannot be checked; a banned word can." },
+    { q:"Why does a voice file make AI-written copy better?",
+      opts:["It makes the AI faster","It gives the model your rules, so output starts in your voice instead of the default one",
+            "It stops the AI making mistakes","It shortens the writing"],
+      right:1,
+      fb:"Without it you get the average of the internet. With it, the first draft already sounds like you \u2014 which is why we build one on Sunday." }
+  ];
+  var host = document.getElementById("check");
+  QS.forEach(function(Q){
+    var box = document.createElement("div"); box.className = "q";
+    var h = document.createElement("h3"); h.textContent = Q.q; box.appendChild(h);
+    var fb = document.createElement("p"); fb.className = "fb"; fb.textContent = Q.fb;
+    var btns = [];
+    Q.opts.forEach(function(text, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.textContent = text;
+      b.addEventListener("click", function(){
+        btns.forEach(function(x, j){ x.disabled = true; x.classList.add(j === Q.right ? "right" : "wrong"); });
+        fb.classList.add("show");
+      });
+      btns.push(b); box.appendChild(b);
+    });
+    box.appendChild(fb); host.appendChild(box);
+  });
+})();
+</script>
+</body>
+</html>

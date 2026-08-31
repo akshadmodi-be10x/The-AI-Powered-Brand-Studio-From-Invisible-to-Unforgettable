@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop 4 — The profile people read before they reply</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#B45309;
+  --accent-soft:#FBEEDD;
+  --ink:#14161A;
+  --ink-soft:#4A4F57;
+  --rule:#E2E1DC;
+  --paper:#FFFFFF;
+  --shell:#F4F3EF;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Newsreader",Georgia,serif;
+  --p1:#B45309; --p2:#0E7C6B; --p3:#2E2BB8; --p4:#C81E5A;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--shell);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;background:var(--paper);border-left:1px solid var(--rule);
+  border-right:1px solid var(--rule);min-height:100vh}
+@media(max-width:800px){.wrap{border:0}}
+
+.band{background:var(--accent);color:#fff;padding:34px 40px 30px}
+.band .meta{font-family:var(--display);font-weight:600;font-size:13px;opacity:.85}
+.band .num{font-family:var(--display);font-weight:800;font-size:64px;line-height:.85;letter-spacing:-.04em;margin:14px 0 10px}
+.band h1{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.08;letter-spacing:-.03em;margin:0 0 10px;max-width:22ch}
+.band p{margin:0;font-size:17.5px;line-height:1.55;opacity:.92;max-width:52ch}
+.week{display:flex;gap:6px;margin-top:24px}
+.week span{flex:1;height:5px;background:rgba(255,255,255,.28);border-radius:99px}
+.week span.on{background:#fff}
+.weeknames{display:flex;gap:6px;margin-top:7px;font-family:var(--display);font-size:10.5px;font-weight:600;opacity:.75}
+.weeknames span{flex:1}
+.weeknames span.on{opacity:1}
+
+main{padding:0 40px 10px}
+@media(max-width:560px){.band{padding:26px 22px}main{padding:0 22px 10px}.band h1{font-size:27px}.band .num{font-size:48px}}
+section{padding:38px 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+h2{font-family:var(--display);font-weight:800;font-size:25px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
+.lede{color:var(--ink-soft);margin:0 0 22px;max-width:62ch}
+p{max-width:66ch}
+b,strong{font-weight:500;color:var(--ink);box-shadow:inset 0 -.5em 0 var(--accent-soft)}
+.tiny{font-family:var(--display);font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+.note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:14px 16px;margin:18px 0 0}
+.note p{margin:0;font-size:16.5px}
+button{font-family:var(--display);font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--ink);
+  background:var(--ink);color:#fff;padding:11px 18px;border-radius:2px}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* ---------- profile teardown ---------- */
+.toggle{display:flex;border:1px solid var(--ink);margin-bottom:14px;max-width:340px}
+.toggle button{all:unset;box-sizing:border-box;flex:1;text-align:center;cursor:pointer;padding:10px;font-family:var(--display);
+  font-size:14px;font-weight:600;color:var(--ink-soft)}
+.toggle button.on{background:var(--ink);color:#fff}
+.toggle button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+.profile{border:1px solid var(--rule);overflow:hidden}
+.banner{height:78px;background:#DCDEE2;position:relative}
+.banner.after{background:var(--accent)}
+.banner.after::after{content:"Plants that survive Indian flats \u00b7 Sunday delivery in Mumbai";
+  position:absolute;left:16px;bottom:12px;color:#fff;font-family:var(--display);font-weight:600;font-size:13px}
+.avatar{width:66px;height:66px;border-radius:50%;background:#fff;border:3px solid #fff;
+  margin:-34px 0 0 18px;position:relative;display:grid;place-items:center;font-family:var(--display);
+  font-weight:800;font-size:22px;color:var(--ink-soft);background:#EDEDEA}
+.pbody{padding:8px 18px 18px}
+.pname{font-family:var(--display);font-weight:800;font-size:21px;margin:8px 0 2px;letter-spacing:-.01em}
+.phead{font-size:16.5px;margin:0 0 4px}
+.ploc{font-size:14px;color:var(--ink-soft);margin:0 0 14px}
+.psub{font-family:var(--display);font-size:11.5px;font-weight:700;color:var(--ink-soft);
+  border-top:1px solid var(--rule);padding-top:12px;margin:0 0 8px}
+.pabout{font-size:16px;margin:0;white-space:pre-line}
+.featured{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.fcard{border:1px solid var(--rule);padding:10px 12px;font-size:14px;flex:1;min-width:150px}
+.fcard b{display:block;font-family:var(--display);font-size:13px;font-weight:700;box-shadow:none;margin-bottom:2px}
+.marks{margin-top:14px;display:grid;gap:8px}
+.mark{display:flex;gap:11px;font-size:15.5px;color:var(--ink-soft);align-items:flex-start}
+.mark i{font-style:normal;font-family:var(--display);font-weight:800;font-size:11px;color:var(--accent);
+  border:1px solid var(--accent);padding:2px 5px;flex:0 0 auto;margin-top:3px}
+
+/* ---------- headline builder ---------- */
+.builder{border:1px solid var(--ink)}
+.rows{padding:18px 18px 6px}
+.row{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.row label{font-family:var(--display);font-weight:600;font-size:13px;color:var(--ink-soft);width:120px;flex:0 0 120px}
+select{font-family:var(--body);font-size:16px;padding:9px 11px;border:1px solid var(--rule);background:#fff;
+  color:var(--ink);flex:1;min-width:180px;border-radius:2px}
+select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.out{border-top:1px solid var(--ink);background:var(--accent-soft);padding:20px 18px}
+.out p{margin:0;font-size:19px;line-height:1.45;font-family:var(--display);font-weight:600;letter-spacing:-.01em}
+.count{display:flex;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--rule);
+  font-family:var(--display);font-size:12.5px;font-weight:600;color:var(--ink-soft);background:#fff}
+.count .over{color:#B0342F}
+
+/* ---------- pillars ---------- */
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.pillars{grid-template-columns:1fr}}
+.pillar{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--rule);padding:16px;display:block}
+.pillar:hover{border-color:var(--ink)}
+.pillar:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.pillar .ptag{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:baseline}
+.pillar h3{font-family:var(--display);font-weight:700;font-size:17px;margin:0 0 5px}
+.pillar .pdesc{font-size:15.5px;color:var(--ink-soft);margin:0}
+.pillar .plist{margin:11px 0 0;padding:0;list-style:none;display:none}
+.pillar.on{border-color:var(--ink);background:#FCFCFA}
+.pillar.on .plist{display:block}
+.plist li{font-size:15.5px;padding:7px 0;border-top:1px solid var(--rule)}
+.pillar .share{font-family:var(--display);font-size:11.5px;font-weight:700;color:var(--ink-soft);margin-top:10px}
+
+/* ---------- calendar ---------- */
+.calwrap{border:1px solid var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--rule);padding:1px}
+.dow{background:#fff;text-align:center;font-family:var(--display);font-size:11px;font-weight:700;
+  color:var(--ink-soft);padding:8px 0}
+.day{all:unset;box-sizing:border-box;background:#fff;aspect-ratio:1/1;display:grid;place-items:center;position:relative;
+  font-family:var(--display);font-size:12px;font-weight:600;color:#B7B7B2}
+.day.post{cursor:pointer;color:#fff}
+.day.post:hover{filter:brightness(1.12)}
+.day.post:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.day.sel{box-shadow:inset 0 0 0 3px var(--ink)}
+.calout{border-top:1px solid var(--ink);padding:18px;background:#FAFAF8;min-height:96px}
+.calout .k{font-family:var(--display);font-size:11.5px;font-weight:700;margin:0 0 6px}
+.calout .v{margin:0;font-size:17px;max-width:58ch}
+.legend{display:flex;flex-wrap:wrap;gap:14px;padding:12px 18px;border-top:1px solid var(--rule);
+  font-family:var(--display);font-size:12px;font-weight:600;background:#fff}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;display:block}
+
+/* ---------- check ---------- */
+.q{border:1px solid var(--rule);padding:18px;margin-bottom:12px}
+.q h3{font-family:var(--display);font-size:17px;font-weight:600;margin:0 0 12px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--rule);background:#fff;padding:11px 13px;
+  margin-bottom:8px;font-family:var(--body);font-size:16px;color:var(--ink);cursor:pointer;border-radius:2px}
+.opt:hover{border-color:var(--ink)}
+.opt.right{border-color:var(--accent);background:var(--accent-soft);font-weight:500}
+.opt.wrong{border-color:#C8CAD0;background:#F6F6F4;color:#8A8E95}
+.opt:disabled{cursor:default}
+.fb{font-size:15.5px;color:var(--ink-soft);margin:6px 0 0;display:none}
+.fb.show{display:block}
+
+.next{background:var(--ink);color:#fff;padding:28px 40px 30px}
+.next .tiny{color:rgba(255,255,255,.6)}
+.next h3{font-family:var(--display);font-weight:800;font-size:22px;margin:8px 0 8px;letter-spacing:-.02em}
+.next p{margin:0;color:rgba(255,255,255,.82);max-width:58ch}
+footer{padding:20px 40px 34px;color:var(--ink-soft);font-family:var(--display);font-size:12.5px}
+@media(max-width:560px){.next,footer{padding-left:22px;padding-right:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="band">
+    <div class="meta">The AI-Powered Brand Studio</div>
+    <div class="num">04</div>
+    <h1>Your profile is the meeting before the meeting.</h1>
+    <p>Almost everyone who is about to reply to you reads your profile first. Today: a teardown you can
+       click through, a headline you can assemble, and a month of posts on one page.</p>
+    <div class="week"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+    <div class="weeknames"><span>Mon</span><span>Tue</span><span>Wed</span><span class="on">Thu</span><span>Fri</span></div>
+  </header>
+
+  <main>
+
+  <section>
+    <h2>The teardown</h2>
+    <p class="lede">The same founder, same business, same results. Only the profile changes. Switch
+       between the two and read the notes underneath.</p>
+
+    <div class="toggle" role="group" aria-label="Profile version">
+      <button type="button" id="btnBefore" class="on">What most people have</button>
+      <button type="button" id="btnAfter">The fixed version</button>
+    </div>
+
+    <div class="profile">
+      <div class="banner" id="banner"></div>
+      <div class="pbody">
+        <div class="avatar">MR</div>
+        <p class="pname">Meera Raut</p>
+        <p class="phead" id="phead"></p>
+        <p class="ploc" id="ploc"></p>
+        <p class="psub">About</p>
+        <p class="pabout" id="pabout"></p>
+        <p class="psub" style="margin-top:16px">Featured</p>
+        <div class="featured" id="featured"></div>
+      </div>
+    </div>
+
+    <div class="marks" id="marks"></div>
+  </section>
+
+  <section>
+    <h2>Assemble a headline</h2>
+    <p class="lede">The headline follows you into every comment, every search result and every
+       connection request. It is the single highest-traffic sentence you own.</p>
+
+    <div class="builder">
+      <div class="rows">
+        <div class="row"><label for="h1s">I help</label><select id="h1s"></select></div>
+        <div class="row"><label for="h2s">do this</label><select id="h2s"></select></div>
+        <div class="row"><label for="h3s">proof</label><select id="h3s"></select></div>
+      </div>
+      <div class="out"><p id="headline"></p></div>
+      <div class="count"><span id="cnum"></span><span>LinkedIn cuts off at 220</span></div>
+    </div>
+
+    <div class="note">
+      <p>Notice what is missing: your job title. <b>A title says where you sit. A headline says what
+        happens to someone who works with you.</b> Titles are for org charts.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Four pillars, not forty ideas</h2>
+    <p class="lede">Running out of things to post is a structure problem, not a creativity problem.
+       Tap a pillar to see what it produces.</p>
+    <div class="pillars" id="pillars"></div>
+  </section>
+
+  <section>
+    <h2>Thirty days, twelve posts</h2>
+    <p class="lede">Three posts a week beats seven for two weeks and then nothing. Tap any coloured day
+       to see what goes out.</p>
+
+    <div class="calwrap">
+      <div class="cal" id="cal"></div>
+      <div class="calout">
+        <p class="k" id="calk">Tap a coloured day</p>
+        <p class="v" id="calv">The calendar rotates the four pillars so no two similar posts land together. That rotation is the whole trick.</p>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <div class="note">
+      <p>Twelve posts is a month of visibility. On Sunday, the session generates a calendar like this
+         one from your own business, in your own voice file from yesterday — <b>and the posts come out
+         written, not as topics.</b></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Quick check</h2>
+    <p class="lede">Two questions, instant answer.</p>
+    <div id="check"></div>
+  </section>
+
+  </main>
+
+  <div class="next">
+    <div class="tiny">Tomorrow, Drop 5</div>
+    <h3>Ten questions, and what to bring on Sunday</h3>
+    <p>A short quiz on everything from this week, with the answer explained either way, plus the
+       three things to have open when the session starts.</p>
+  </div>
+
+  <footer>Drop 4 of 5 for The AI-Powered Brand Studio. Nothing on this page is saved or sent anywhere.</footer>
+</div>
+
+<script>
+"use strict";
+
+/* ---------- 1. profile teardown ---------- */
+(function(){
+  var BEFORE = {
+    head:"Founder | Entrepreneur | Passionate about plants \uD83C\uDF3F | Nature lover",
+    loc:"Mumbai, Maharashtra, India",
+    about:"Meera is a passionate entrepreneur with over 8 years of experience in the retail industry. She is dedicated to delivering quality service and building lasting relationships with customers. Open to new opportunities and collaborations. Let's connect!",
+    featured:[["Our website","ferngully.in"],["Company page","Ferngully"]],
+    banner:false,
+    marks:[
+      ["1","Four labels, no promise. \u201cFounder\u201d and \u201centrepreneur\u201d say the same thing twice, and neither says who you help."],
+      ["2","Written in the third person. It reads like a directory entry someone else filed."],
+      ["3","\u201cQuality service\u201d and \u201clasting relationships\u201d are what every business claims. Nothing here could be checked."],
+      ["4","\u201cOpen to opportunities\u201d puts the reader to work. They now have to guess what you want."],
+      ["5","The banner is empty. It is the largest piece of free space on the page and it is doing nothing."]
+    ]
+  };
+  var AFTER = {
+    head:"I help people in small Mumbai flats keep plants alive \u2014 Sunday delivery, no balcony needed",
+    loc:"Mumbai \u00b7 Ferngully \u00b7 2,400 plants delivered",
+    about:"Most plants sold in this city die in six weeks. Not because people are careless \u2014 because nobody matches the plant to the light in the room.\n\nI started Ferngully to fix that one thing. We deliver on Sundays, we ask two questions about your window before we ship, and we replace anything that dies in the first month.\n\n2,400 plants out so far. About 90 come back.\n\nIf you want the six plants that survive a north-facing flat, the list is below \u2014 free, no email needed.",
+    featured:[["The six-plant list","What survives a dark flat"],["How we pick","Two questions about your window"]],
+    banner:true,
+    marks:[
+      ["1","The headline names the customer and the problem. Someone scrolling knows in one second whether this is for them."],
+      ["2","First person, first line, no throat-clearing. It opens on the reader's problem, not the founder's history."],
+      ["3","A real number \u2014 including the unflattering one. \u201cAbout 90 come back\u201d buys more trust than any adjective."],
+      ["4","The featured section gives something away before asking for anything. That is what makes a profile worth landing on."],
+      ["5","The banner carries the promise, so it works even for people who never scroll."]
+    ]
+  };
+
+  var banner = document.getElementById("banner"),
+      phead = document.getElementById("phead"),
+      ploc = document.getElementById("ploc"),
+      pabout = document.getElementById("pabout"),
+      feat = document.getElementById("featured"),
+      marks = document.getElementById("marks"),
+      bB = document.getElementById("btnBefore"),
+      bA = document.getElementById("btnAfter");
+
+  function paint(D, isAfter){
+    banner.className = "banner" + (D.banner ? " after" : "");
+    phead.textContent = D.head;
+    ploc.textContent = D.loc;
+    pabout.textContent = D.about;
+    feat.innerHTML = D.featured.map(function(f){
+      return '<div class="fcard"><b>'+f[0]+'</b>'+f[1]+'</div>';
+    }).join("");
+    marks.innerHTML = D.marks.map(function(m){
+      return '<div class="mark"><i>'+(isAfter ? "WHY IT WORKS" : "PROBLEM")+' '+m[0]+'</i><span>'+m[1]+'</span></div>';
+    }).join("");
+    bB.classList.toggle("on", !isAfter);
+    bA.classList.toggle("on", isAfter);
+  }
+  bB.addEventListener("click", function(){ paint(BEFORE, false); });
+  bA.addEventListener("click", function(){ paint(AFTER, true); });
+  paint(BEFORE, false);
+})();
+
+/* ---------- 2. headline builder ---------- */
+(function(){
+  var A = ["people in small Mumbai flats","first-time plant owners","office managers",
+           "founders who keep killing their plants","cafes and co-working spaces"];
+  var B = ["keep plants alive","choose plants that match their light",
+           "green a space without hiring anyone","stop replacing dead plants every season"];
+  var C = ["Sunday delivery, no balcony needed","2,400 plants delivered, 90 returned",
+           "we ask two questions before we ship","free replacement in the first month",""];
+
+  function fill(id, arr){
+    var s = document.getElementById(id);
+    arr.forEach(function(t, i){
+      var o = document.createElement("option");
+      o.value = i; o.textContent = t || "(leave it off)";
+      s.appendChild(o);
+    });
+    s.addEventListener("change", paint);
+  }
+  fill("h1s", A); fill("h2s", B); fill("h3s", C);
+
+  function paint(){
+    var a = A[+document.getElementById("h1s").value],
+        b = B[+document.getElementById("h2s").value],
+        c = C[+document.getElementById("h3s").value];
+    var line = "I help " + a + " " + b + (c ? " \u2014 " + c : "");
+    document.getElementById("headline").textContent = line;
+    var n = line.length, el = document.getElementById("cnum");
+    el.textContent = n + " characters";
+    el.className = n > 220 ? "over" : "";
+  }
+  paint();
+})();
+
+/* ---------- 3. pillars ---------- */
+var PILLARS = [
+  { key:"proof", name:"What we made", colour:"var(--p1)", share:"About a third of your posts",
+    desc:"The work itself, shown rather than described.",
+    ideas:["A delivery photographed on the customer's actual windowsill",
+           "The two questions we ask before shipping, and why",
+           "What went into a 40-plant office order, start to finish"] },
+  { key:"lesson", name:"What we learned", colour:"var(--p2)", share:"About a quarter",
+    desc:"Things you got wrong, and what changed after.",
+    ideas:["We shipped 200 plants in June. 31 died. Here is the pattern.",
+           "The delivery window we tried for a month and abandoned",
+           "Why we stopped selling the most popular plant in our catalogue"] },
+  { key:"opinion", name:"What we believe", colour:"var(--p3)", share:"About a quarter",
+    desc:"A position someone could disagree with.",
+    ideas:["Most plants sold in this city are sold to the wrong room",
+           "Free delivery is a price rise you are hiding from yourself",
+           "Nurseries should refuse a sale more often than they do"] },
+  { key:"people", name:"Who we help", colour:"var(--p4)", share:"The rest",
+    desc:"One customer, one specific situation.",
+    ideas:["A 300 sq ft flat with one north window, and what we sent",
+           "The cafe that killed 14 plants before changing one thing",
+           "A customer who returned everything \u2014 and what we did next"] }
+];
+
+(function(){
+  var host = document.getElementById("pillars");
+  PILLARS.forEach(function(P, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "pillar";
+    b.innerHTML = '<h3><span class="ptag" style="background:'+P.colour+'"></span>'+P.name+'</h3>' +
+      '<p class="pdesc">'+P.desc+'</p><ul class="plist">' +
+      P.ideas.map(function(x){return '<li>'+x+'</li>'}).join("") +
+      '</ul><div class="share">'+P.share+'</div>';
+    b.addEventListener("click", function(){
+      var open = b.classList.contains("on");
+      host.querySelectorAll(".pillar").forEach(function(x){x.classList.remove("on")});
+      if(!open) b.classList.add("on");
+    });
+    host.appendChild(b);
+    if(i === 0) b.click();
+  });
+})();
+
+/* ---------- 4. calendar ---------- */
+(function(){
+  // 30 days starting on a Monday; post on Mon, Wed, Fri
+  var POSTS = {
+    1:[0,"The two questions we ask before we ship a single plant"],
+    3:[2,"Most plants sold in this city are sold to the wrong room"],
+    5:[3,"A 300 sq ft flat, one north window \u2014 here is what we sent"],
+    8:[1,"We shipped 200 plants in June. 31 died. The pattern was the same one."],
+    10:[0,"Inside a 40-plant office order, from first call to last shelf"],
+    12:[2,"Free delivery is a price rise you are hiding from yourself"],
+    15:[3,"The cafe that killed 14 plants before changing one thing"],
+    17:[1,"The delivery window we tried for a month and quietly abandoned"],
+    19:[0,"Sunday morning, six deliveries, photographed on the actual windowsills"],
+    22:[2,"Nurseries should refuse a sale more often than they do"],
+    24:[3,"A customer who returned everything \u2014 and what we did about it"],
+    26:[1,"Why we stopped selling the most popular plant in our catalogue"]
+  };
+  var cal = document.getElementById("cal"),
+      calk = document.getElementById("calk"),
+      calv = document.getElementById("calv");
+
+  ["M","T","W","T","F","S","S"].forEach(function(d){
+    var el = document.createElement("div"); el.className = "dow"; el.textContent = d; cal.appendChild(el);
+  });
+
+  for (var d = 1; d <= 30; d++){
+    var p = POSTS[d];
+    var el = document.createElement(p ? "button" : "div");
+    el.className = "day" + (p ? " post" : "");
+    el.textContent = d;
+    if (p){
+      el.type = "button";
+      el.style.background = PILLARS[p[0]].colour;
+      el.setAttribute("aria-label", "Day " + d + ", " + PILLARS[p[0]].name);
+      (function(day, pill, text){
+        el.addEventListener("click", function(){
+          cal.querySelectorAll(".day").forEach(function(x){x.classList.remove("sel")});
+          el.classList.add("sel");
+          calk.textContent = "Day " + day + " \u00b7 " + PILLARS[pill].name;
+          calk.style.color = PILLARS[pill].colour;
+          calv.textContent = text;
+        });
+      })(d, p[0], p[1]);
+    }
+    cal.appendChild(el);
+  }
+
+  // pad the final week so the grid gutter colour never shows as a block
+  for (var f = 0; f < (7 - (30 % 7)) % 7; f++){
+    var pad = document.createElement("div");
+    pad.className = "day"; pad.setAttribute("aria-hidden", "true");
+    cal.appendChild(pad);
+  }
+
+  var lg = document.getElementById("legend");
+  PILLARS.forEach(function(P){
+    var s = document.createElement("span");
+    s.innerHTML = '<i style="background:'+P.colour+'"></i>' + P.name;
+    lg.appendChild(s);
+  });
+})();
+
+/* ---------- 5. check ---------- */
+(function(){
+  var QS = [
+    { q:"Someone lands on your profile after you comment on their post. What should the headline do?",
+      opts:["List your titles and companies","Tell them who you help and what changes",
+            "Show your years of experience","Include as many keywords as possible"],
+      right:1,
+      fb:"They are deciding in about one second whether you are for them. A title cannot answer that question." },
+    { q:"You have posted daily for two weeks and now have nothing left to say. What is the actual problem?",
+      opts:["You are not creative enough","You picked the wrong platform",
+            "You had no pillars, so every post had to be invented from scratch",
+            "You should post less often"],
+      right:2,
+      fb:"Four pillars turn one decision into a rotation. Frequency is easy once the source of ideas is structural." }
+  ];
+  var host = document.getElementById("check");
+  QS.forEach(function(Q){
+    var box = document.createElement("div"); box.className = "q";
+    var h = document.createElement("h3"); h.textContent = Q.q; box.appendChild(h);
+    var fb = document.createElement("p"); fb.className = "fb"; fb.textContent = Q.fb;
+    var btns = [];
+    Q.opts.forEach(function(text, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.textContent = text;
+      b.addEventListener("click", function(){
+        btns.forEach(function(x, j){ x.disabled = true; x.classList.add(j === Q.right ? "right" : "wrong"); });
+        fb.classList.add("show");
+      });
+      btns.push(b); box.appendChild(b);
+    });
+    box.appendChild(fb); host.appendChild(box);
+  });
+})();
+</script>
+</body>
+</html>

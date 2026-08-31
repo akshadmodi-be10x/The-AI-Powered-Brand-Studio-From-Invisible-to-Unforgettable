@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop 5 — Ten questions before Sunday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#6B31C9;
+  --accent-soft:#F1EBFC;
+  --ink:#14161A;
+  --ink-soft:#4A4F57;
+  --rule:#E2E1DC;
+  --paper:#FFFFFF;
+  --shell:#F4F3EF;
+  --right:#0E7C6B;
+  --wrong:#B0342F;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Newsreader",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--shell);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;background:var(--paper);border-left:1px solid var(--rule);
+  border-right:1px solid var(--rule);min-height:100vh}
+@media(max-width:800px){.wrap{border:0}}
+
+.band{background:var(--accent);color:#fff;padding:34px 40px 30px}
+.band .meta{font-family:var(--display);font-weight:600;font-size:13px;opacity:.85}
+.band .num{font-family:var(--display);font-weight:800;font-size:64px;line-height:.85;letter-spacing:-.04em;margin:14px 0 10px}
+.band h1{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.08;letter-spacing:-.03em;margin:0 0 10px;max-width:22ch}
+.band p{margin:0;font-size:17.5px;line-height:1.55;opacity:.92;max-width:52ch}
+.week{display:flex;gap:6px;margin-top:24px}
+.week span{flex:1;height:5px;background:rgba(255,255,255,.28);border-radius:99px}
+.week span.on{background:#fff}
+.weeknames{display:flex;gap:6px;margin-top:7px;font-family:var(--display);font-size:10.5px;font-weight:600;opacity:.75}
+.weeknames span{flex:1}
+.weeknames span.on{opacity:1}
+
+main{padding:0 40px 10px}
+@media(max-width:560px){.band{padding:26px 22px}main{padding:0 22px 10px}.band h1{font-size:27px}.band .num{font-size:48px}}
+section{padding:38px 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+h2{font-family:var(--display);font-weight:800;font-size:25px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
+.lede{color:var(--ink-soft);margin:0 0 22px;max-width:62ch}
+p{max-width:66ch}
+b,strong{font-weight:500;color:var(--ink);box-shadow:inset 0 -.5em 0 var(--accent-soft)}
+.tiny{font-family:var(--display);font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+.note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:14px 16px;margin:18px 0 0}
+.note p{margin:0;font-size:16.5px}
+button{font-family:var(--display);font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--ink);
+  background:var(--ink);color:#fff;padding:12px 20px;border-radius:2px}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.ghost{background:#fff;color:var(--ink)}
+
+/* ---------- quiz ---------- */
+.quiz{border:1px solid var(--ink)}
+.qhead{display:flex;align-items:center;gap:16px;padding:14px 18px;border-bottom:1px solid var(--rule)}
+.ring{flex:0 0 46px;width:46px;height:46px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);
+  font-size:12px;font-weight:800}
+.qmeta{flex:1;min-width:0}
+.qmeta .qn{font-family:var(--display);font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.qmeta .qtopic{font-family:var(--display);font-size:12.5px;font-weight:600;color:var(--accent)}
+.tally{font-family:var(--display);font-size:12.5px;font-weight:700;color:var(--ink-soft);text-align:right}
+
+.qbody{padding:22px 18px 6px}
+.qbody h3{font-family:var(--display);font-weight:700;font-size:21px;line-height:1.25;letter-spacing:-.015em;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--rule);background:#fff;padding:13px 15px;
+  margin-bottom:9px;font-family:var(--body);font-size:16.5px;color:var(--ink);cursor:pointer;border-radius:2px;
+  font-weight:400;line-height:1.45}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--right);background:#E8F4F1}
+.opt.chosen-wrong{border-color:var(--wrong);background:#FBEDEC}
+.opt.dim{opacity:.45}
+.verdict{margin:14px 0 0;padding:14px 16px;border-left:3px solid var(--accent);background:var(--accent-soft);display:none}
+.verdict.show{display:block}
+.verdict b{font-family:var(--display);font-weight:800;box-shadow:none;display:block;margin-bottom:3px}
+.verdict.ok b{color:var(--right)}
+.verdict.no b{color:var(--wrong)}
+.verdict p{margin:0;font-size:16px}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;
+  border-top:1px solid var(--rule);margin-top:18px}
+.qfoot .hint{font-family:var(--display);font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+
+/* ---------- result ---------- */
+.result{display:none;padding:26px 18px 18px}
+.result.show{display:block}
+.bigscore{font-family:var(--display);font-weight:800;font-size:64px;line-height:1;letter-spacing:-.04em;margin:0}
+.bigscore span{font-size:26px;color:var(--ink-soft)}
+.bandname{font-family:var(--display);font-weight:800;font-size:22px;margin:10px 0 6px;color:var(--accent)}
+.bandtext{margin:0 0 20px;font-size:17px}
+.review{border-top:1px solid var(--rule);padding-top:16px}
+.review h4{font-family:var(--display);font-size:13px;font-weight:700;color:var(--ink-soft);margin:0 0 10px}
+.rrow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.rrow:last-child{border-bottom:0}
+.rrow i{font-style:normal;font-family:var(--display);font-weight:800;font-size:12px;flex:0 0 22px;padding-top:3px}
+.rrow i.y{color:var(--right)}
+.rrow i.n{color:var(--wrong)}
+
+/* ---------- checklist ---------- */
+.bring{border:1px solid var(--rule)}
+.bitem{display:flex;gap:14px;padding:16px 18px;border-bottom:1px solid var(--rule)}
+.bitem:last-child{border-bottom:0}
+.bnum{font-family:var(--display);font-weight:800;font-size:15px;color:var(--accent);flex:0 0 22px}
+.bitem h4{font-family:var(--display);font-weight:700;font-size:16.5px;margin:0 0 4px}
+.bitem p{margin:0;font-size:16px;color:var(--ink-soft)}
+
+.recap{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.recap{grid-template-columns:1fr}}
+.rcard{border:1px solid var(--rule);padding:14px 16px}
+.rcard .d{font-family:var(--display);font-size:11.5px;font-weight:700;color:var(--ink-soft);margin-bottom:5px}
+.rcard .t{font-family:var(--display);font-weight:700;font-size:16px;margin-bottom:4px}
+.rcard .s{font-size:15.5px;color:var(--ink-soft)}
+
+.next{background:var(--ink);color:#fff;padding:28px 40px 30px}
+.next .tiny{color:rgba(255,255,255,.6)}
+.next h3{font-family:var(--display);font-weight:800;font-size:22px;margin:8px 0 8px;letter-spacing:-.02em}
+.next p{margin:0;color:rgba(255,255,255,.82);max-width:58ch}
+footer{padding:20px 40px 34px;color:var(--ink-soft);font-family:var(--display);font-size:12.5px}
+@media(max-width:560px){.next,footer{padding-left:22px;padding-right:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="band">
+    <div class="meta">The AI-Powered Brand Studio</div>
+    <div class="num">05</div>
+    <h1>Ten questions. Then Sunday.</h1>
+    <p>Everything from Monday to Thursday, in ten questions. You get the answer either way, with the
+       reason. Nothing is scored anywhere but on this page.</p>
+    <div class="week"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+    <div class="weeknames"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span class="on">Fri</span></div>
+  </header>
+
+  <main>
+
+  <section>
+    <h2>The quiz</h2>
+    <p class="lede">One question at a time. Pick an answer to see whether it holds up.</p>
+
+    <div class="quiz">
+      <div class="qhead">
+        <div class="ring">
+          <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="19" fill="none" stroke="#E2E1DC" stroke-width="5"/>
+            <circle id="ringArc" cx="23" cy="23" r="19" fill="none" stroke="#6B31C9" stroke-width="5"
+                    stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="119.4"
+                    style="transition:stroke-dashoffset .4s ease"/>
+          </svg>
+          <div class="val" id="ringVal">0</div>
+        </div>
+        <div class="qmeta">
+          <div class="qn" id="qn">Question 1 of 10</div>
+          <div class="qtopic" id="qtopic"></div>
+        </div>
+        <div class="tally" id="tally">0 right</div>
+      </div>
+
+      <div class="qbody" id="qbody">
+        <h3 id="qtext"></h3>
+        <div id="qopts"></div>
+        <div class="verdict" id="verdict"><b id="vhead"></b><p id="vtext"></p></div>
+        <div class="qfoot">
+          <span class="hint" id="hint">Pick an answer</span>
+          <button type="button" id="nextBtn" disabled>Next question</button>
+        </div>
+      </div>
+
+      <div class="result" id="result">
+        <p class="bigscore"><span id="scoreN">0</span><span> / 10</span></p>
+        <p class="bandname" id="bandName"></p>
+        <p class="bandtext" id="bandText"></p>
+        <div class="review">
+          <h4 id="reviewHead">Your answers</h4>
+          <div id="reviewList"></div>
+        </div>
+        <div style="margin-top:20px"><button type="button" class="ghost" id="againBtn">Take it again</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Bring three things on Sunday</h2>
+    <p class="lede">The session builds a brand kit from your actual business, so it works best if these
+       are within reach. None of them takes more than a few minutes.</p>
+    <div class="bring">
+      <div class="bitem"><div class="bnum">1</div><div>
+        <h4>One sentence about what you sell</h4>
+        <p>Rough is fine. Sharpening it is the first thing we do, using Monday's positioning structure.</p>
+      </div></div>
+      <div class="bitem"><div class="bnum">2</div><div>
+        <h4>Three pieces of your own writing</h4>
+        <p>Any three: a WhatsApp reply to a customer, an old post, an email. These become your voice file
+           instead of a generic one.</p>
+      </div></div>
+      <div class="bitem"><div class="bnum">3</div><div>
+        <h4>Your LinkedIn profile, open in a tab</h4>
+        <p>We rewrite the headline and the About section live, and you leave with both changed — not
+           with a list of suggestions.</p>
+      </div></div>
+    </div>
+    <div class="note">
+      <p>No design skill, no software and no budget required. <b>If you have those three things, you
+        leave Sunday with a brand kit, a voice file and a thirty-day plan.</b></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>The week, in four lines</h2>
+    <div class="recap">
+      <div class="rcard"><div class="d">Monday</div><div class="t">A logo is not a brand</div>
+        <div class="s">A brand is what still identifies you when the logo is gone. Positioning is layer one.</div></div>
+      <div class="rcard"><div class="d">Tuesday</div><div class="t">Decide colour and type once</div>
+        <div class="s">Roles, not favourites. The kit pays for itself the moment templates exist.</div></div>
+      <div class="rcard"><div class="d">Wednesday</div><div class="t">Voice is checkable</div>
+        <div class="s">Three attributes, each with a rule someone else could enforce. Then write it down.</div></div>
+      <div class="rcard"><div class="d">Thursday</div><div class="t">Structure beats inspiration</div>
+        <div class="s">A headline that names the customer, and four pillars that never run dry.</div></div>
+    </div>
+  </section>
+
+  </main>
+
+  <div class="next">
+    <div class="tiny">Sunday, Session 3</div>
+    <h3>The AI-Powered Brand Studio: from invisible to unforgettable</h3>
+    <p>One questionnaire in, and a complete brand kit, a written voice guide, a rewritten LinkedIn
+       profile and a thirty-day plan come out — built live, on your business.</p>
+  </div>
+
+  <footer>Drop 5 of 5 for The AI-Powered Brand Studio. Your answers stay in this browser tab and are never saved or sent.</footer>
+</div>
+
+<script>
+"use strict";
+
+var QUESTIONS = [
+  { topic:"Monday \u00b7 what a brand is",
+    q:"You cover the logo on two ads. One is still instantly recognisable. What is doing that work?",
+    opts:["The tagline","Colour, shape and type used consistently","The product photo","The company name in the corner"],
+    right:1,
+    why:"Repetition of a few visual decisions is what creates recognition. The logo confirms who you are; the system is what makes people already know." },
+
+  { topic:"Monday \u00b7 positioning",
+    q:"Which of these is a position rather than a description?",
+    opts:["We deliver excellence in everything we do","We are a full-service creative agency",
+          "We only work with restaurants doing under \u20b95 lakh a month","We provide end-to-end solutions"],
+    right:2,
+    why:"A position excludes somebody. If every reader is welcome, you have written a brochure line \u2014 nobody can tell whether it is aimed at them." },
+
+  { topic:"Monday \u00b7 layers",
+    q:"Most founders build one layer of a brand and stop. Which layer is it?",
+    opts:["What they stand for","How they look","How they sound","What people repeat"],
+    right:1,
+    why:"Identity is the visible one, so it gets the attention and the budget. Positioning above it and voice below it are usually never decided at all." },
+
+  { topic:"Tuesday \u00b7 colour",
+    q:"Your accent colour should appear on roughly what share of a page?",
+    opts:["About 10%, on the thing you want acted on","About half, so it is memorable",
+          "Behind all body text","Wherever it looks good"],
+    right:0,
+    why:"An accent works by scarcity. Spread it everywhere and the eye stops treating it as a signal \u2014 which defeats the only job it has." },
+
+  { topic:"Tuesday \u00b7 the kit",
+    q:"What turns a mood board into a brand kit?",
+    opts:["More colours","A professional designer's approval",
+          "Written roles for each choice, plus templates that already use them","Publishing it publicly"],
+    right:2,
+    why:"The test is whether the next document is faster to produce. Rules plus ready files do that; a beautiful board on its own does not." },
+
+  { topic:"Tuesday \u00b7 legibility",
+    q:"Your favourite yellow fails the contrast check against white. What should you do?",
+    opts:["Use it anyway, it is your brand colour","Use it for shapes and blocks, not for text",
+          "Drop it from the palette entirely","Make the text bold"],
+    right:1,
+    why:"A colour that fails for text can still work as a field, a bar or a shape. Losing it from the palette is an overcorrection \u2014 restricting where it goes is the fix." },
+
+  { topic:"Wednesday \u00b7 voice",
+    q:"Which is a usable voice rule?",
+    opts:["Be authentic","Sound professional yet friendly","Never say \u201csoon\u201d \u2014 give an actual date","Have a distinctive personality"],
+    right:2,
+    why:"A rule has to be checkable by somebody who is not you. Three of these are moods; only one can be enforced on a Tuesday afternoon by an intern." },
+
+  { topic:"Wednesday \u00b7 the voice file",
+    q:"Why does a written voice file change what AI produces for you?",
+    opts:["It makes the model faster","It replaces the need to edit",
+          "It gives the model your rules, so the first draft starts in your voice",
+          "It stops the model making factual errors"],
+    right:2,
+    why:"Without your rules, the default output is the average of everything ever written. The file moves the starting point, which is most of the work." },
+
+  { topic:"Thursday \u00b7 the headline",
+    q:"What belongs in a LinkedIn headline?",
+    opts:["Your job title and company","Who you help and what changes for them",
+          "As many industry keywords as fit","Your years of experience"],
+    right:1,
+    why:"A reader decides in about a second whether you are for them. A title tells them where you sit in an org chart, which answers a different question." },
+
+  { topic:"Thursday \u00b7 pillars",
+    q:"You have run out of things to post after two weeks. What is the real problem?",
+    opts:["Not enough creativity","No pillars, so every post has to be invented from nothing",
+          "Posting too often","The wrong platform"],
+    right:1,
+    why:"Pillars turn a blank page into a rotation. Once four categories exist, the question stops being \u201cwhat do I post\u201d and becomes \u201cwhich one is next\u201d." }
+];
+
+var BANDS = [
+  { min:9, name:"You could teach Sunday's session",
+    text:"You already think in systems rather than logos. Come with your hardest positioning problem \u2014 the session is most useful to you as a working session, not an explanation." },
+  { min:7, name:"Solid ground",
+    text:"You have the concepts. What is missing is the artefacts: the written kit, the voice file, the calendar. That is exactly what Sunday produces." },
+  { min:4, name:"Halfway there",
+    text:"You know the vocabulary but a few of the mechanics are still fuzzy \u2014 usually colour roles and voice rules. Skim Tuesday's and Wednesday's drops again before the session." },
+  { min:0, name:"Perfect timing",
+    text:"This week was new, which is the best possible reason to be in the room. Nothing on Sunday assumes prior knowledge, and everything is built step by step." }
+];
+
+(function(){
+  var i = 0, score = 0, answered = false, log = [];
+  var qn = document.getElementById("qn"), qtopic = document.getElementById("qtopic"),
+      qtext = document.getElementById("qtext"), qopts = document.getElementById("qopts"),
+      verdict = document.getElementById("verdict"), vhead = document.getElementById("vhead"),
+      vtext = document.getElementById("vtext"), nextBtn = document.getElementById("nextBtn"),
+      hint = document.getElementById("hint"), tally = document.getElementById("tally"),
+      ringArc = document.getElementById("ringArc"), ringVal = document.getElementById("ringVal"),
+      qbody = document.getElementById("qbody"), result = document.getElementById("result");
+
+  var CIRC = 119.4;
+
+  function ring(n){
+    ringArc.style.strokeDashoffset = CIRC - (CIRC * n / QUESTIONS.length);
+    ringVal.textContent = n;
+  }
+
+  function render(){
+    var Q = QUESTIONS[i];
+    answered = false;
+    qn.textContent = "Question " + (i + 1) + " of " + QUESTIONS.length;
+    qtopic.textContent = Q.topic;
+    qtext.textContent = Q.q;
+    qopts.innerHTML = "";
+    verdict.className = "verdict";
+    nextBtn.disabled = true;
+    nextBtn.textContent = (i === QUESTIONS.length - 1) ? "See your result" : "Next question";
+    hint.textContent = "Pick an answer";
+    ring(i);
+
+    var btns = [];
+    Q.opts.forEach(function(text, k){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.textContent = text;
+      b.addEventListener("click", function(){
+        if (answered) return;
+        answered = true;
+        var ok = (k === Q.right);
+        if (ok) score++;
+        log.push({ q:Q.q, ok:ok });
+        btns.forEach(function(x, j){
+          x.disabled = true;
+          if (j === Q.right) x.classList.add("correct");
+          else if (j === k) x.classList.add("chosen-wrong");
+          else x.classList.add("dim");
+        });
+        verdict.className = "verdict show " + (ok ? "ok" : "no");
+        vhead.textContent = ok ? "That's right." : "Not this time.";
+        vtext.textContent = Q.why;
+        tally.textContent = score + (score === 1 ? " right" : " right");
+        hint.textContent = "";
+        nextBtn.disabled = false;
+        nextBtn.focus();
+      });
+      btns.push(b); qopts.appendChild(b);
+    });
+  }
+
+  nextBtn.addEventListener("click", function(){
+    if (i < QUESTIONS.length - 1){ i++; render(); }
+    else finish();
+  });
+
+  function finish(){
+    ring(QUESTIONS.length);
+    qbody.style.display = "none";
+    result.classList.add("show");
+    document.getElementById("scoreN").textContent = score;
+    var band = BANDS.filter(function(b){ return score >= b.min; })[0];
+    document.getElementById("bandName").textContent = band.name;
+    document.getElementById("bandText").textContent = band.text;
+    document.getElementById("reviewList").innerHTML = log.map(function(L){
+      return '<div class="rrow"><i class="' + (L.ok ? "y" : "n") + '">' +
+             (L.ok ? "\u2713" : "\u2717") + '</i><span>' + L.q + '</span></div>';
+    }).join("");
+    result.scrollIntoView({ behavior:"smooth", block:"nearest" });
+  }
+
+  document.getElementById("againBtn").addEventListener("click", function(){
+    i = 0; score = 0; log = [];
+    tally.textContent = "0 right";
+    result.classList.remove("show");
+    qbody.style.display = "";
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

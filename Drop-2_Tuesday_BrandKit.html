@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop 2 — Your brand kit on one page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Playfair+Display:wght@600;700&family=Work+Sans:wght@400;600&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#C81E5A;
+  --accent-soft:#FCEBF1;
+  --ink:#14161A;
+  --ink-soft:#4A4F57;
+  --rule:#E2E1DC;
+  --paper:#FFFFFF;
+  --shell:#F4F3EF;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Newsreader",Georgia,serif;
+  /* live brand tokens, rewritten by the palette picker */
+  --c-bg:#FFFFFF; --c-ink:#1B2430; --c-accent:#E0523F; --c-support:#F2C14E; --c-muted:#EDEAE4;
+  --f-display:"Bricolage Grotesque"; --f-body:"Newsreader";
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--shell);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;background:var(--paper);border-left:1px solid var(--rule);
+  border-right:1px solid var(--rule);min-height:100vh}
+@media(max-width:800px){.wrap{border:0}}
+
+.band{background:var(--accent);color:#fff;padding:34px 40px 30px}
+.band .meta{font-family:var(--display);font-weight:600;font-size:13px;opacity:.85}
+.band .num{font-family:var(--display);font-weight:800;font-size:64px;line-height:.85;letter-spacing:-.04em;margin:14px 0 10px}
+.band h1{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.08;letter-spacing:-.03em;margin:0 0 10px;max-width:22ch}
+.band p{margin:0;font-size:17.5px;line-height:1.55;opacity:.92;max-width:52ch}
+.week{display:flex;gap:6px;margin-top:24px}
+.week span{flex:1;height:5px;background:rgba(255,255,255,.28);border-radius:99px}
+.week span.on{background:#fff}
+.weeknames{display:flex;gap:6px;margin-top:7px;font-family:var(--display);font-size:10.5px;font-weight:600;opacity:.75}
+.weeknames span{flex:1}
+.weeknames span.on{opacity:1}
+
+main{padding:0 40px 10px}
+@media(max-width:560px){.band{padding:26px 22px}main{padding:0 22px 10px}.band h1{font-size:27px}.band .num{font-size:48px}}
+section{padding:38px 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+h2{font-family:var(--display);font-weight:800;font-size:25px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
+.lede{color:var(--ink-soft);margin:0 0 22px;max-width:62ch}
+p{max-width:66ch}
+b,strong{font-weight:500;color:var(--ink);box-shadow:inset 0 -.5em 0 var(--accent-soft)}
+.tiny{font-family:var(--display);font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+.note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:14px 16px;margin:18px 0 0}
+.note p{margin:0;font-size:16.5px}
+button{font-family:var(--display);font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--ink);
+  background:var(--ink);color:#fff;padding:11px 18px;border-radius:2px}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* ---------- studio ---------- */
+.studio{border:1px solid var(--ink)}
+.controls{padding:16px 16px 6px;border-bottom:1px solid var(--rule)}
+.ctl-head{font-family:var(--display);font-weight:600;font-size:12.5px;color:var(--ink-soft);margin:0 0 9px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--rule);padding:7px 10px 7px 8px;display:flex;
+  align-items:center;gap:9px;font-family:var(--display);font-size:13px;font-weight:600;border-radius:2px}
+.chip:hover{border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.chip.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.sw{display:flex;gap:2px}
+.sw i{width:11px;height:16px;display:block;border:1px solid rgba(0,0,0,.12)}
+.typechip{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--rule);padding:8px 12px;border-radius:2px;line-height:1.2}
+.typechip:hover{border-color:var(--ink)}
+.typechip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.typechip.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.typechip .tn{display:block;font-size:17px;font-weight:700}
+.typechip .tb{display:block;font-size:12px;color:var(--ink-soft)}
+
+.mocks{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule)}
+@media(max-width:560px){.mocks{grid-template-columns:1fr}}
+.mock{background:#fff;padding:14px}
+.mock h4{font-family:var(--display);font-size:11.5px;font-weight:600;color:var(--ink-soft);margin:0 0 9px}
+.mock svg{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+.mock svg text{transition:fill .25s ease}
+.mock svg rect,.mock svg circle,.mock svg path{transition:fill .25s ease}
+
+/* ---------- roles bar ---------- */
+.roles{display:flex;height:46px;border:1px solid var(--rule);margin:6px 0 10px;overflow:hidden}
+.roles div{display:grid;place-items:center;font-family:var(--display);font-size:12px;font-weight:700}
+.roles .r60{flex:60}
+.roles .r30{flex:30}
+.roles .r10{flex:10}
+
+/* ---------- contrast ---------- */
+.pairs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+@media(max-width:560px){.pairs{grid-template-columns:1fr 1fr}}
+.pair{border:1px solid var(--rule);padding:14px 10px;text-align:center}
+.pair .demo{font-family:var(--display);font-weight:700;font-size:17px;padding:12px 6px;margin-bottom:9px}
+.pair .lbl{font-family:var(--display);font-size:11.5px;font-weight:600}
+.pass{color:#0E7C6B}.fail{color:#C81E5A}
+
+/* ---------- kit checklist ---------- */
+.kit{border:1px solid var(--rule)}
+.kititem{border-bottom:1px solid var(--rule)}
+.kititem:last-child{border-bottom:0}
+.kititem button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:14px 16px;font-family:var(--body);font-size:17px}
+.kititem button:hover{background:#FAFAF8}
+.kititem button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.kititem .k-name{font-family:var(--display);font-weight:600;font-size:16.5px;display:flex;gap:10px;align-items:baseline}
+.kititem .k-name em{font-style:normal;color:var(--ink-soft);font-weight:400;font-size:14px;margin-left:auto}
+.kititem .k-why{display:none;color:var(--ink-soft);font-size:16px;margin-top:7px}
+.kititem.on .k-why{display:block}
+.kititem.on .k-name{color:var(--accent)}
+
+/* ---------- check ---------- */
+.q{border:1px solid var(--rule);padding:18px;margin-bottom:12px}
+.q h3{font-family:var(--display);font-size:17px;font-weight:600;margin:0 0 12px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--rule);background:#fff;padding:11px 13px;
+  margin-bottom:8px;font-family:var(--body);font-size:16px;color:var(--ink);cursor:pointer;border-radius:2px}
+.opt:hover{border-color:var(--ink)}
+.opt.right{border-color:var(--accent);background:var(--accent-soft);font-weight:500}
+.opt.wrong{border-color:#C8CAD0;background:#F6F6F4;color:#8A8E95}
+.opt:disabled{cursor:default}
+.fb{font-size:15.5px;color:var(--ink-soft);margin:6px 0 0;display:none}
+.fb.show{display:block}
+
+.next{background:var(--ink);color:#fff;padding:28px 40px 30px}
+.next .tiny{color:rgba(255,255,255,.6)}
+.next h3{font-family:var(--display);font-weight:800;font-size:22px;margin:8px 0 8px;letter-spacing:-.02em}
+.next p{margin:0;color:rgba(255,255,255,.82);max-width:58ch}
+footer{padding:20px 40px 34px;color:var(--ink-soft);font-family:var(--display);font-size:12.5px}
+@media(max-width:560px){.next,footer{padding-left:22px;padding-right:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="band">
+    <div class="meta">The AI-Powered Brand Studio</div>
+    <div class="num">02</div>
+    <h1>Two colours and two fonts, decided once.</h1>
+    <p>Yesterday: what a brand is. Today: the kit. You will change one palette and watch a card,
+       a post, a slide and an invoice all change together — which is exactly what a brand kit buys you.</p>
+    <div class="week"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+    <div class="weeknames"><span>Mon</span><span class="on">Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+  </header>
+
+  <main>
+
+  <section>
+    <h2>The re-skin</h2>
+    <p class="lede">One imaginary business — Ferngully, a small plant delivery service. Pick a palette,
+       pick a type pairing. Everything below updates at once.</p>
+
+    <div class="studio">
+      <div class="controls">
+        <p class="ctl-head">Palette</p>
+        <div class="chips" id="palettes"></div>
+        <p class="ctl-head">Type pairing</p>
+        <div class="chips" id="types"></div>
+      </div>
+
+      <div class="mocks">
+        <div class="mock">
+          <h4>Business card</h4>
+          <svg viewBox="0 0 300 175" role="img" aria-label="Business card mock">
+            <rect width="300" height="175" fill="var(--c-bg)"/>
+            <rect x="0" y="0" width="10" height="175" fill="var(--c-accent)"/>
+            <circle cx="256" cy="34" r="18" fill="var(--c-support)"/>
+            <text x="32" y="62" font-family="var(--f-display)" font-weight="700" font-size="26" fill="var(--c-ink)">Ferngully</text>
+            <text x="32" y="84" font-family="var(--f-body)" font-size="13" fill="var(--c-accent)">Plants, delivered Sunday</text>
+            <rect x="32" y="104" width="120" height="1" fill="var(--c-muted)"/>
+            <text x="32" y="126" font-family="var(--f-body)" font-size="12" fill="var(--c-ink)">Meera Raut</text>
+            <text x="32" y="144" font-family="var(--f-body)" font-size="12" fill="var(--c-ink)" opacity=".65">hello@ferngully.in</text>
+          </svg>
+        </div>
+
+        <div class="mock">
+          <h4>Social post</h4>
+          <svg viewBox="0 0 300 300" role="img" aria-label="Social post mock">
+            <rect width="300" height="300" fill="var(--c-accent)"/>
+            <path d="M0 214 Q75 178 150 208 T300 192 L300 300 L0 300Z" fill="var(--c-support)"/>
+            <circle cx="243" cy="58" r="30" fill="var(--c-bg)" opacity=".18"/>
+            <text x="28" y="76" font-family="var(--f-display)" font-weight="700" font-size="30" fill="var(--c-bg)">Six plants</text>
+            <text x="28" y="110" font-family="var(--f-display)" font-weight="700" font-size="30" fill="var(--c-bg)">that survive</text>
+            <text x="28" y="144" font-family="var(--f-display)" font-weight="700" font-size="30" fill="var(--c-bg)">a Mumbai flat</text>
+            <text x="28" y="176" font-family="var(--f-body)" font-size="14" fill="var(--c-bg)" opacity=".85">No balcony required</text>
+            <rect x="28" y="248" width="112" height="30" fill="var(--c-ink)"/>
+            <text x="42" y="268" font-family="var(--f-display)" font-weight="600" font-size="13" fill="var(--c-bg)">See the six</text>
+          </svg>
+        </div>
+
+        <div class="mock">
+          <h4>Deck slide</h4>
+          <svg viewBox="0 0 300 175" role="img" aria-label="Presentation slide mock">
+            <rect width="300" height="175" fill="var(--c-bg)"/>
+            <rect x="0" y="0" width="300" height="6" fill="var(--c-accent)"/>
+            <text x="22" y="46" font-family="var(--f-display)" font-weight="700" font-size="21" fill="var(--c-ink)">Why plants die</text>
+            <rect x="22" y="60" width="34" height="3" fill="var(--c-support)"/>
+            <g font-family="var(--f-body)" font-size="12" fill="var(--c-ink)">
+              <text x="22" y="88">Too much water, not too little</text>
+              <text x="22" y="110">Wrong plant for the light</text>
+              <text x="22" y="132">Nobody told you which is which</text>
+            </g>
+            <circle cx="15" cy="84" r="3" fill="var(--c-accent)"/>
+            <circle cx="15" cy="106" r="3" fill="var(--c-accent)"/>
+            <circle cx="15" cy="128" r="3" fill="var(--c-accent)"/>
+            <text x="22" y="162" font-family="var(--f-display)" font-weight="600" font-size="9" fill="var(--c-ink)" opacity=".45">Ferngully</text>
+          </svg>
+        </div>
+
+        <div class="mock">
+          <h4>Invoice</h4>
+          <svg viewBox="0 0 300 175" role="img" aria-label="Invoice mock">
+            <rect width="300" height="175" fill="var(--c-bg)"/>
+            <rect x="0" y="0" width="300" height="34" fill="var(--c-ink)"/>
+            <text x="18" y="23" font-family="var(--f-display)" font-weight="700" font-size="15" fill="var(--c-bg)">Ferngully</text>
+            <text x="228" y="23" font-family="var(--f-body)" font-size="12" fill="var(--c-bg)" opacity=".8">Invoice 041</text>
+            <g font-family="var(--f-body)" font-size="11" fill="var(--c-ink)">
+              <text x="18" y="62">Monstera, medium</text><text x="252" y="62">₹1,450</text>
+              <text x="18" y="84">Snake plant × 2</text><text x="252" y="84">₹900</text>
+              <text x="18" y="106">Sunday delivery</text><text x="252" y="106">₹0</text>
+            </g>
+            <rect x="18" y="118" width="264" height="1" fill="var(--c-muted)"/>
+            <text x="18" y="142" font-family="var(--f-display)" font-weight="700" font-size="14" fill="var(--c-accent)">Total</text>
+            <text x="240" y="142" font-family="var(--f-display)" font-weight="700" font-size="14" fill="var(--c-accent)">₹2,350</text>
+            <rect x="18" y="154" width="70" height="12" fill="var(--c-support)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <p>Nothing about the business changed. The plants, the prices and the words are identical in every
+        version. <b>All that changed is a decision you make once and then stop making.</b> That is the
+        whole argument for a brand kit — it removes a choice from every future piece of work.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Colour has jobs, not favourites</h2>
+    <p class="lede">The common mistake is picking five colours you like. A kit needs three roles, in
+       roughly this proportion. Your accent works because it is rare.</p>
+    <div class="roles" id="roles">
+      <div class="r60" id="role60">60% base</div>
+      <div class="r30" id="role30">30% ink</div>
+      <div class="r10" id="role10">10%</div>
+    </div>
+    <p class="tiny">Base carries the page. Ink carries the words. The accent points at the one thing you
+       want clicked, signed or bought. Use the accent everywhere and it points at nothing.</p>
+  </section>
+
+  <section>
+    <h2>Does anyone have to squint?</h2>
+    <p class="lede">These are your live palette's own combinations, checked against the readability
+       standard used across the web. The verdicts update with your palette.</p>
+    <div class="pairs" id="pairs"></div>
+    <div class="note">
+      <p>A colour can be beautiful and still be unreadable. <b>If a combination fails, it is for shapes
+        and blocks, not for text.</b> This is the single most common flaw in founder-made brand kits.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What is actually in a brand kit</h2>
+    <p class="lede">Eight items. Tap any one for what it is for. If you have these, you never redesign
+       anything from scratch again.</p>
+    <div class="kit" id="kit"></div>
+  </section>
+
+  <section>
+    <h2>Quick check</h2>
+    <p class="lede">Two questions, instant answer.</p>
+    <div id="check"></div>
+  </section>
+
+  </main>
+
+  <div class="next">
+    <div class="tiny">Tomorrow, Drop 3</div>
+    <h3>How your business sounds — and the file that makes AI sound like you</h3>
+    <p>Three sliders, one sentence, and you will watch the same message become four different companies.
+       Then the short document that keeps it consistent.</p>
+  </div>
+
+  <footer>Drop 2 of 5 for The AI-Powered Brand Studio. Nothing on this page is saved or sent anywhere.</footer>
+</div>
+
+<script>
+"use strict";
+
+/* ---------- palettes & type ---------- */
+var PALETTES = [
+  { name:"Terracotta",  bg:"#FFFDF8", ink:"#2A2118", accent:"#C4562F", support:"#E8B84B", muted:"#E9E1D4" },
+  { name:"Forest",      bg:"#FBFDFB", ink:"#16241C", accent:"#1F6B4A", support:"#C8DA5A", muted:"#DCE7DF" },
+  { name:"Ink & lemon", bg:"#FFFFFF", ink:"#111318", accent:"#1B1D24", support:"#F2E14C", muted:"#E4E4E4" },
+  { name:"Deep sea",    bg:"#F7FAFD", ink:"#0F2233", accent:"#1B5E8C", support:"#7FC5D8", muted:"#DCE6EE" },
+  { name:"Bubblegum",   bg:"#FFF9FB", ink:"#2B1620", accent:"#D6336C", support:"#FFD166", muted:"#F3DDE5" },
+  { name:"Clay violet", bg:"#FCFAFF", ink:"#221A33", accent:"#6B4EBB", support:"#F0A868", muted:"#E5DEF2" }
+];
+var TYPES = [
+  { name:"Editorial", display:"Bricolage Grotesque", body:"Newsreader",  note:"Confident, modern, warm" },
+  { name:"Classic",   display:"Playfair Display",    body:"Work Sans",   note:"Premium, considered" },
+  { name:"Modern",    display:"Space Grotesk",       body:"Inter",       note:"Technical, clean" },
+  { name:"Warm",      display:"Fraunces",            body:"Karla",       note:"Friendly, human" }
+];
+
+var current = PALETTES[0];
+
+/* ---------- contrast maths ---------- */
+function lum(hex){
+  var c = hex.replace("#",""), v = [0,2,4].map(function(i){
+    var x = parseInt(c.substr(i,2),16)/255;
+    return x <= 0.03928 ? x/12.92 : Math.pow((x+0.055)/1.055, 2.4);
+  });
+  return 0.2126*v[0] + 0.7152*v[1] + 0.0722*v[2];
+}
+function ratio(a,b){
+  var l1 = lum(a), l2 = lum(b);
+  return ((Math.max(l1,l2) + 0.05) / (Math.min(l1,l2) + 0.05));
+}
+
+/* ---------- render ---------- */
+function applyPalette(p){
+  current = p;
+  var r = document.documentElement.style;
+  r.setProperty("--c-bg", p.bg);
+  r.setProperty("--c-ink", p.ink);
+  r.setProperty("--c-accent", p.accent);
+  r.setProperty("--c-support", p.support);
+  r.setProperty("--c-muted", p.muted);
+
+  var r60 = document.getElementById("role60"), r30 = document.getElementById("role30"),
+      r10 = document.getElementById("role10");
+  r60.style.background = p.bg; r60.style.color = p.ink;
+  r30.style.background = p.ink; r30.style.color = p.bg;
+  r10.style.background = p.accent; r10.style.color = "#fff";
+  r10.textContent = "10%";
+
+  renderPairs(p);
+}
+function applyType(t){
+  var r = document.documentElement.style;
+  r.setProperty("--f-display", '"' + t.display + '"');
+  r.setProperty("--f-body", '"' + t.body + '"');
+}
+
+function renderPairs(p){
+  var COMBOS = [
+    { label:"Ink on base",    fg:p.ink,    bg:p.bg },
+    { label:"Base on accent", fg:p.bg,     bg:p.accent },
+    { label:"Ink on support", fg:p.ink,    bg:p.support },
+    { label:"Base on support",fg:p.bg,     bg:p.support },
+    { label:"Accent on base", fg:p.accent, bg:p.bg },
+    { label:"Support on base",fg:p.support,bg:p.bg }
+  ];
+  var host = document.getElementById("pairs");
+  host.innerHTML = "";
+  COMBOS.forEach(function(c){
+    var cr = ratio(c.fg, c.bg), ok = cr >= 4.5;
+    var el = document.createElement("div");
+    el.className = "pair";
+    el.innerHTML =
+      '<div class="demo" style="background:'+c.bg+';color:'+c.fg+'">Buy now</div>' +
+      '<div class="lbl">'+c.label+'</div>' +
+      '<div class="lbl '+(ok?"pass":"fail")+'">'+ (ok ? "Fine for text" : "Text only if large") +
+      ' \u00b7 '+cr.toFixed(1)+':1</div>';
+    host.appendChild(el);
+  });
+}
+
+/* ---------- controls ---------- */
+(function(){
+  var ph = document.getElementById("palettes");
+  PALETTES.forEach(function(p, i){
+    var b = document.createElement("button");
+    b.type="button"; b.className="chip" + (i===0?" on":"");
+    b.innerHTML = '<span class="sw"><i style="background:'+p.bg+'"></i><i style="background:'+p.ink+
+      '"></i><i style="background:'+p.accent+'"></i><i style="background:'+p.support+'"></i></span><span>'+p.name+'</span>';
+    b.addEventListener("click", function(){
+      ph.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});
+      b.classList.add("on"); applyPalette(p);
+    });
+    ph.appendChild(b);
+  });
+
+  var th = document.getElementById("types");
+  TYPES.forEach(function(t, i){
+    var b = document.createElement("button");
+    b.type="button"; b.className="typechip" + (i===0?" on":"");
+    b.innerHTML = '<span class="tn" style="font-family:\''+t.display+'\'">'+t.name+'</span>' +
+                  '<span class="tb" style="font-family:\''+t.body+'\'">'+t.note+'</span>';
+    b.addEventListener("click", function(){
+      th.querySelectorAll(".typechip").forEach(function(x){x.classList.remove("on")});
+      b.classList.add("on"); applyType(t);
+    });
+    th.appendChild(b);
+  });
+
+  applyPalette(PALETTES[0]);
+  applyType(TYPES[0]);
+})();
+
+/* ---------- kit checklist ---------- */
+(function(){
+  var KIT = [
+    ["Logo, in three versions","full, compact, and one that works at 32 pixels",
+     "You will need a tiny square for a profile photo and a wide one for a letterhead. Making them later, badly, in a hurry, is how brands get inconsistent."],
+    ["Two to four colours with roles","base, ink, accent, optional support",
+     "Not a mood board. Each colour needs a written job, or people will use them randomly and the accent stops meaning anything."],
+    ["Two typefaces, with sizes","one for headings, one for reading",
+     "Fix the actual sizes too \u2014 heading 32, subhead 20, body 16. Otherwise every document drifts."],
+    ["A one-line description","who you help and what you do",
+     "The line that goes in a bio, an email footer, a pitch and a directory listing. Write it once."],
+    ["Photo direction","what your pictures look like",
+     "Two or three rules: real customers not stock, daylight, no motivational quotes over sunsets. Rules beat taste when other people are producing work for you."],
+    ["Templates","post, deck, invoice, proposal",
+     "The kit only pays for itself when the templates exist. Files, not principles."],
+    ["The voice file","how you sound in words",
+     "Tomorrow's drop is entirely about this one. It is also the item that makes AI-written copy sound like you."],
+    ["A do-not list","what your brand never does",
+     "Never use the accent as a background for body text. Never stretch the logo. A short list of nevers prevents most of the damage."]
+  ];
+  var host = document.getElementById("kit");
+  KIT.forEach(function(K, i){
+    var el = document.createElement("div");
+    el.className = "kititem";
+    el.innerHTML = '<button type="button"><span class="k-name"><span>'+K[0]+'</span><em>'+K[1]+
+      '</em></span><span class="k-why">'+K[2]+'</span></button>';
+    el.querySelector("button").addEventListener("click", function(){
+      var open = el.classList.contains("on");
+      host.querySelectorAll(".kititem").forEach(function(x){x.classList.remove("on")});
+      if(!open) el.classList.add("on");
+    });
+    host.appendChild(el);
+    if(i===0) el.querySelector("button").click();
+  });
+})();
+
+/* ---------- check ---------- */
+(function(){
+  var QS = [
+    { q:"Your accent colour is the brightest thing in your palette. Where should it appear?",
+      opts:["On as much as possible, so people remember it","Only on the thing you want acted on",
+            "As the background of every page","Behind body text for emphasis"],
+      right:1,
+      fb:"Rarity is what gives an accent its power. When everything is highlighted, nothing is." },
+    { q:"You have picked a palette and a type pairing. What makes it a brand kit rather than a mood board?",
+      opts:["Choosing more colours","Having a designer approve it",
+            "Written roles plus templates that already use them","Publishing it on the website"],
+      right:2,
+      fb:"A kit is only useful if the next document is faster to make. Roles and templates are what deliver that." }
+  ];
+  var host = document.getElementById("check");
+  QS.forEach(function(Q){
+    var box = document.createElement("div"); box.className = "q";
+    var h = document.createElement("h3"); h.textContent = Q.q; box.appendChild(h);
+    var fb = document.createElement("p"); fb.className = "fb"; fb.textContent = Q.fb;
+    var btns = [];
+    Q.opts.forEach(function(text, i){
+      var b = document.createElement("button");
+      b.type="button"; b.className="opt"; b.textContent = text;
+      b.addEventListener("click", function(){
+        btns.forEach(function(x, j){ x.disabled = true; x.classList.add(j===Q.right ? "right":"wrong"); });
+        fb.classList.add("show");
+      });
+      btns.push(b); box.appendChild(b);
+    });
+    box.appendChild(fb); host.appendChild(box);
+  });
+})();
+</script>
+</body>
+</html>
